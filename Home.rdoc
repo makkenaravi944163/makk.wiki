@@ -1,1 +1,1 @@
-The same long payload is sent to the server without validation in the SOAP XML request.
+Improper Input Validation in XML Payload – Arbitrary Tags and Values Accepted
