@@ -1,1 +1,1 @@
-The application accepts the input without truncation or validation
+The same long payload is sent to the server without validation in the SOAP XML request.
