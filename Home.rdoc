@@ -1,2 +1,1 @@
-The penetration test was conducted under firewall restrictions that limited network reachability and payload execution.
-As a result, certain tests such as unrestricted port scanning, advanced exploitation attempts, and complete backend service testing could not be performed.
+The application accepts the input without truncation or validation
