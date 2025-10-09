@@ -1,1 +1,9 @@
-https://www.morganstanley.com/XTrader/bin/connectivityprofile_v9.6/common/ConnectivityProfiles.config
+Could you please provide the following information:
+
+Admin URL and a set of credentials for access.
+
+A download link for the admin portal source code.
+
+VM details — and a document with instructions to access the VMs.
+
+The filename of the Dealer Terminal (DT) executable.
