@@ -1,1 +1,1 @@
-ip.addr == 10.173.209.32 || ip.addr == 10.175.235.182 || ip.addr == 10.175.235.183
+netsh interface portproxy add v4tov4 listenaddress=127.0.0.1 listenport=45357 connectaddress=127.0.0.1 connectport=8080
