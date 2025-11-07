@@ -1,100 +1,44 @@
-Vulnerability: Stored Cross-Site Scripting (XSS) via uploaded PDF
+CVSS v3.1 (Base)
 
-Identifier (example): APP-DOCS-2025-001
-
-CVSS v3.1 Base Score
-
-Score: 8.3 (High)
-Vector: AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:L
-
-Rationale: Network attack vector (file uploaded via web), low complexity, no privileges required, victim must open the PDF (user interaction), scope unchanged; successful exploitation can disclose sensitive data (C:H), allow unauthorized actions (I:H) and has limited impact on availability (A:L).
+6.1 (Medium) — AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N
+Rationale: remotely exploitable over the network with low complexity and no privileges; attacker needs a user to follow a crafted link (user interaction). Successful exploitation can lead to limited confidentiality/integrity impacts (phishing, token theft, cache poisoning).
 
 Description
 
-It was observed that an uploaded PDF containing active script executes when opened in the application’s built-in document viewer. The PDF’s embedded JavaScript (or active content rendered by the viewer) runs in the application origin context, allowing an attacker-supplied document to execute arbitrary JavaScript in victims’ browsers. This occurs because the viewer renders/processes PDF content in the application context without removing or isolating active PDF content.
+During testing it was observed that the application builds or returns redirect URLs using client-supplied host information. By intercepting an HTTP request and changing the Host header to www.attacker.com, the server responded with a Location: http://www.attacker.com/... (or similar) header. This indicates the server trusts the incoming Host header when constructing redirect targets instead of using a server-controlled canonical hostname or a whitelist.
 
-Impact / Risk
+Impact (concise)
 
-Session compromise: Theft of session cookies, tokens, or other secrets accessible to scripts.
+Users can be redirected to attacker-controlled sites, enabling phishing, credential or token theft, or delivery of malicious payloads.
 
-Account takeover & unauthorized actions: Scripts can perform actions on behalf of the user (create, delete, modify records).
+Malicious Location headers may be cached by intermediaries (proxies/CDNs), causing wider distribution (cache poisoning) of attacker-controlled redirects.
 
-Data exfiltration: Sensitive documents and user data can be read and transmitted to attacker servers.
+Remediation / Mitigation (practical steps)
 
-UI/UX manipulation & phishing: Page content can be altered to deceive users.
+Server-side canonical host: Always use a server-configured canonical hostname (e.g., app.example.com) when building absolute URLs or redirects; never concatenate the client Host header + path.
 
-Attack chaining: Use as a pivot to install malware or escalate to backend attacks using leaked tokens.
+Whitelist hosts: If the app must accept different hostnames, implement a strict whitelist and reject requests with unknown Host values (return 400/403).
 
-Given typical institutional document sensitivity and user privileges, this constitutes a high-severity risk.
+Limit redirect targets: Only allow redirects to internal, pre-approved paths. Convert incoming redirect targets to relative paths and map them to canonical hosts server-side.
 
-Reproduction (high-level)
+Sanitize and normalize: Validate and normalize any host-derived value before use; disallow schemes/ports/domains not explicitly permitted.
 
-Create a PDF containing benign JavaScript that performs alert() or sends an HTTP request to an attacker-controlled endpoint.
+Harden caching/proxies: Configure caches, reverse proxies, and CDNs to not cache redirect responses keyed to untrusted Host headers.
 
-Upload the PDF via the institute document upload feature.
+Monitoring: Log requests where Host differs from expected and alert on suspicious patterns.
 
-Open the uploaded PDF in the application’s viewer.
+Short-term WAF rule: Add a WAF rule to block requests with unexpected Host headers if immediate code changes are not possible.
 
-Observe script execution in the page context (alert, network call to attacker endpoint, DOM modifications).
+OWASP / CWE Mapping
 
-Only perform tests in authorized environments.
+OWASP Top 10: A05:2021 – Security Misconfiguration (also related to Unvalidated Redirects)
 
-Mitigation & Remediation
-
-It is recommended to apply layered mitigations as follows:
-
-Immediate / short-term
-
-It is recommended to serve user-uploaded PDFs as downloads (set Content-Disposition: attachment) rather than rendering them inline in the application context.
-
-It is recommended to render PDFs in a fully sandboxed environment (for example, a cross-origin, sandboxed <iframe> without allow-scripts) or use an isolated document preview service on a separate origin/subdomain.
-
-It is recommended to set security headers: X-Content-Type-Options: nosniff and a restrictive Content-Security-Policy that disallows inline scripts for the viewer pages.
-
-It is recommended to disable any PDF viewer feature that executes PDF-embedded JavaScript (if using a third-party viewer, turn off JS execution).
-
-Medium / long-term
-
-It is recommended to sanitize PDFs server-side to strip active content (remove /JS, /OpenAction, embedded files, forms with scripts). Use proven tools (e.g., qpdf, pdfcpu, or commercial sanitizers) or convert PDFs to a safe format (PDF/A or server-side rendered images).
-
-It is recommended to validate file types by content (MIME and file signature) and reject or quarantine suspicious PDFs.
-
-It is recommended to store uploads outside the web root and serve via a controlled download endpoint that never executes content in-app.
-
-It is recommended to implement logging/alerting for files that contain active PDF objects and to add automated tests confirming sanitized files do not execute script when opened.
-
-It is recommended to show a user-facing notice when a file was converted/sanitized and require explicit confirmation before opening externally-hosted viewers.
-
-Verification
-
-It is recommended to verify fixes by testing with benign embedded-JS PDFs and assert no script executes in the app origin across supported browsers.
-
-Detection / Indicators
-
-Presence of /JS, /JavaScript, /OpenAction objects in uploaded PDF structure.
-
-Outbound requests from client browsers to unknown domains when viewing PDFs.
-
-CSP violation reports from viewer pages.
-
-User reports of popups/redirects when opening documents.
-
-OWASP Mapping
-
-OWASP Top 10 (2021): A03:2021 — Injection (XSS is a form of injection of active content).
-
-Also relevant: A05:2021 — Security Misconfiguration (if viewer or headers are misconfigured).
-
-See OWASP XSS Prevention Cheat Sheet for detailed mitigation patterns.
+Relevant CWE: CWE-601 – URL Redirection to Untrusted Site, and CWE-93 / CWE-300 as related classes for improper validation/trust of client data.
 
 References
 
-OWASP XSS Prevention Cheat Sheet — https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+OWASP — Host header injection: https://owasp.org/www-community/attacks/Host_header_injection
 
-OWASP Top 10 — https://owasp.org/Top10/
+OWASP — Unvalidated Redirects and Forwards: https://owasp.org/www-community/attacks/Unvalidated_Redirects_and_Forwards
 
-qpdf (PDF manipulation/sanitization) — https://qpdf.sourceforge.io/
-
-pdfcpu (PDF processor) — https://pdfcpu.io/
-
-MDN — Content Security Policy (CSP) — https://developer.mozilla.org/docs/Web/HTTP/CSP
+CWE-601 — URL Redirection to Untrusted Site: https://cwe.mitre.org/data/definitions/601.html
