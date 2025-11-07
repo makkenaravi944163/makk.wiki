@@ -1,8 +1,2 @@
-Serve user uploads safely (strict allowlist + server-side validation), strip/neutralize active content and always output-encode; deliver files with safe headers (e.g., Content-Disposition: attachment, strong CSP).
-Enforce server-side rate limiting and throttling on sensitive endpoints (e.g., token bucket / requests-per-minute per IP or user).
-Implement strict input validation and sanitization using allow-lists and encode output before rendering.
-Sanitize CSV exports by escaping or prefixing dangerous leading characters (=, +, -, @) and validate cell content server-side.
-Validate the Host header against a server-side whitelist and construct redirects using a canonical hostname, not client-supplied values.
-Configure essential security headers (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy) centrally on the web server.
-Restrict CORS to an explicit whitelist of trusted origins, never reflect the Origin header dynamically, and use Access-Control-Allow-Credentials only when required.
-Enable platform and compiler-level stack protections (stack canaries, ASLR, DEP) and build binaries with hardening flags (e.g., -fstack-protector, PIE, -D_FORTIFY_SOURCE).
+Due to the unavailability of the Fiddler tool during the assessment, we were unable to capture and manipulate TCP-based requests. As a result, detailed testing of certain thick client and encrypted TCP communication scenarios could not be performed.
+As discussed, previously identified and reported vulnerabilities have not been  included in this report. Only newly identified vulnerabilities during the current assessment have been documented.
