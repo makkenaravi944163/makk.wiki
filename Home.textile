@@ -1,3 +1,1 @@
-Intercept a request that triggers a redirect (use Burp Proxy), change the Host: header to www.attacker.com, and forward the request.
-
-Inspect the response headers — if vulnerable, the Location: header will contain www.attacker.com, showing the server used the client-supplied Host value for the redirect.
+Implement server-side throttling (e.g., X requests/minute per IP, per account, per API key). Use a sliding window or token-bucket algorithm.
