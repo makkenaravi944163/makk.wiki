@@ -1,1 +1,2 @@
 Implement server-side throttling (e.g., X requests/minute per IP, per account, per API key). Use a sliding window or token-bucket algorithm.
+Detect rapid/equivalent requests, identical payloads, or high-speed bursts and auto-quarantine or throttle the source.
