@@ -1,67 +1,96 @@
-🔴 Vulnerability Title
+Unvalidated External URL Injection Leading to Arbitrary Website Loading in Thick Client
 
-Broken Access Control (Privilege Escalation) – Unauthorized Quotation Creation and Approval via Parameter Tampering
+📝 Short Description
 
-📝 Description
+The thick client can be instructed to load arbitrary external URLs by modifying the .bat launcher script. Since the application does not validate or restrict the -altweb parameter, an attacker can force the application to load external websites (e.g., bing.com) and use the thick client as a web browser. This results in violation of trust boundaries, potential XSS exposure, phishing paths, content redirection risk, and potential stored malware delivery.
 
-It was observed that the application does not correctly validate user identity or ownership of submitted quotations. During testing, User-1 (who holds Salesperson, Risk Manager, FI Trader roles) submitted a quotation and the system correctly prevented User-1 from approving their own quotation as Risk Manager. However, by intercepting the quotation submission request in Burp Suite and modifying the username parameter from “makkena” to “kurumbal”, the server accepted the manipulated request and treated the quotation as being submitted by User-2.
+🔍 Technical Details
 
-As a result, User-1 is able to create a quotation on behalf of User-2 and subsequently approve the same quotation using Risk Manager privileges. This clearly indicates missing server-side validations along with improper authorization checks, allowing privilege escalation through parameter manipulation.
+The application relies on the “-altweb” parameter in the .bat file to define backend URL.
+
+This value is not validated by the application.
+
+Replacing the legitimate internal domain with an external domain (ex: bing.com) still works.
+
+This proves the application blindly loads external websites.
 
 🎯 Impact
 
-User-1 can impersonate User-2 and perform unauthorized financial actions.
+✔ Application acts as a browser and renders third-party external sites.
+✔ Organization’s internal client system can be used to browse unsafe websites.
+✔ Opens the door for:
 
-User-1 can create and approve quotations illegally.
+Malware delivery
 
-Breakdown of segregation of duties (SOD) and maker–checker workflow.
+Phishing attacks
 
-Possibility of financial manipulation, fraud and compliance violations.
+Untrusted JavaScript execution
 
-Loss of accountability and audit traceability.
+UI spoofing attacks
 
-High risk of insider abuse.
+Credential harvesting
 
-Severity: Critical
+Internal network pivoting
 
-🧪 Proof of Concept (PoC) Steps
+Data leakage via modified URLs
 
-Login as User-1 (makkena).
+Severity: High
 
-Submit a quotation (captured via Burp Suite).
+🛑 Business Risk
 
-Observe parameter in the request body or header:
+A malicious insider could redirect the thick client to a malicious phishing site.
 
-"UserName": "makkena"
+Users may believe they are interacting with a trusted financial system.
+
+Corporate security policies are bypassed because thick client traffic routed externally.
+
+🧪 Proof of Concept (PoC) – Reproduction Steps
+
+Prerequisites: Access to .bat file.
+
+Step-by-Step
+
+Open file:
+
+RunWorkstationQA.bat
 
 
-Replace "makkena" with "kurumbal":
+Locate parameter:
 
-"UserName": "kurumbal"
+-altweb pwmstp.webfarm-uat.ms.com
 
 
-Forward the manipulated request to the server.
+Replace the backend URL with:
 
-The quotation gets submitted to the system as User-2.
+-altweb bing.com
 
-Login again as User-1 (Risk Manager role).
 
-Since the quotation appears to belong to another user (User-2), User-1 can now approve it.
+Save the .bat.
 
-Outcome:
-User-1 successfully approves their own quotation by impersonating User-2.
+Run the .bat again.
 
-🛡️ Mitigation
+Application screen loads bing.com inside the thick client UI.
 
-It is recommended to implement strict server-side authorization checks to prevent users from modifying or spoofing identity-related parameters. It is recommended that the application validates quotation ownership based on session token or authenticated user context, instead of trusting user-supplied parameters. It is also recommended to store and reference the authenticated user ID on the server-side only and reject any manipulated or mismatched user identity values. Additionally, implement full audit logging for identity-sensitive actions, and enforce segregation of duties through irreversible workflows.
+Result:
+External untrusted webpage loaded successfully.
 
-📚 References
+🧷 Root Cause
 
-OWASP A01–Broken Access Control
-https://owasp.org/Top10/A01_2021-Broken_Access_Control/
+No input validation or domain whitelisting for the configuration parameter -altweb.
 
-OWASP Insecure Direct Object Reference (IDOR)
-https://owasp.org/www-community/attacks/Insecure_Direct_Object_Reference
+🛡️ Mitigation Recommendations
 
-OWASP Authorization Testing Guide
-https://owasp.org/www-project-web-security-testing-guide/latest/Authorization_Testing
+✔ Validate and restrict URLs passed into the application.
+✔ Allow only approved domains using a whitelist (e.g., *.corpdomain.com).
+✔ Reject or sanitize external domains.
+✔ Implement digital signing on .bat files.
+✔ Prevent client from acting as a general browser.
+✔ Application should verify backend hostname and reject unauthorized sources.
+
+📚 Reference Links
+
+OWASP Input Validation: https://owasp.org/www-community/Injection_Prevention_Cheat_Sheet
+
+OWASP Improper Input Validation: https://owasp.org/www-project-top-ten/2017/A1_2017-Injection
+
+OWASP Business Logic Issues: https://owasp.org/www-project-web-security-testing-guide/latest
