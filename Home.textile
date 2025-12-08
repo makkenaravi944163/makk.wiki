@@ -1,96 +1,59 @@
-Unvalidated External URL Injection Leading to Arbitrary Website Loading in Thick Client
+Business Logic Bypass – Acceptance of Invalid Negative Commission Value via Parameter Manipulation
 
-📝 Short Description
+📝 Description
 
-The thick client can be instructed to load arbitrary external URLs by modifying the .bat launcher script. Since the application does not validate or restrict the -altweb parameter, an attacker can force the application to load external websites (e.g., bing.com) and use the thick client as a web browser. This results in violation of trust boundaries, potential XSS exposure, phishing paths, content redirection risk, and potential stored malware delivery.
-
-🔍 Technical Details
-
-The application relies on the “-altweb” parameter in the .bat file to define backend URL.
-
-This value is not validated by the application.
-
-Replacing the legitimate internal domain with an external domain (ex: bing.com) still works.
-
-This proves the application blindly loads external websites.
+It was observed that the application does not enforce server-side validation on the commission percentage parameter submitted while creating a quotation. Normally, the commission value is expected to be a positive percentage (e.g., 1%, 2%, 10%, etc.), as determined by the salesperson. However, after intercepting the request using Burp Suite, the commission parameter can be altered to a negative value such as "-5%" or "-10%". The server accepts the manipulated input and processes the quotation with the negative commission value. This indicates missing validation of financial parameters and allows exploitation of business logic to manipulate financial computations.
 
 🎯 Impact
 
-✔ Application acts as a browser and renders third-party external sites.
-✔ Organization’s internal client system can be used to browse unsafe websites.
-✔ Opens the door for:
+Negative commission values can be used to artificially reduce quotation pricing.
 
-Malware delivery
+Opportunity for financial fraud, mispricing, and revenue loss.
 
-Phishing attacks
+Incorrect financial reporting and profit calculation.
 
-Untrusted JavaScript execution
+Manipulation of downstream calculations such as charges, fees, projected income, and risk profiling.
 
-UI spoofing attacks
-
-Credential harvesting
-
-Internal network pivoting
-
-Data leakage via modified URLs
+Audit trail and financial compliance violations due to invalid data records.
 
 Severity: High
 
-🛑 Business Risk
+🧪 Proof of Concept (PoC) Steps
 
-A malicious insider could redirect the thick client to a malicious phishing site.
+Login to the application as a salesperson and create a quotation.
 
-Users may believe they are interacting with a trusted financial system.
+Select a valid commission percentage (e.g., 5%).
 
-Corporate security policies are bypassed because thick client traffic routed externally.
+Intercept the quotation submission request in Burp Suite.
 
-🧪 Proof of Concept (PoC) – Reproduction Steps
+Identify the commission field, for example:
 
-Prerequisites: Access to .bat file.
-
-Step-by-Step
-
-Open file:
-
-RunWorkstationQA.bat
+"CommissionPercent": "5"
 
 
-Locate parameter:
+Modify the value to a negative value such as:
 
--altweb pwmstp.webfarm-uat.ms.com
-
-
-Replace the backend URL with:
-
--altweb bing.com
+"CommissionPercent": "-10"
 
 
-Save the .bat.
+Forward the manipulated request to the server.
 
-Run the .bat again.
+The system accepts the quotation and registers it with a negative commission percentage.
 
-Application screen loads bing.com inside the thick client UI.
+Outcome:
+The application is processing invalid negative commission values due to lack of server-side validation.
 
-Result:
-External untrusted webpage loaded successfully.
+🛡️ Mitigation
 
-🧷 Root Cause
+It is recommended to implement strict server-side validation on the commission percentage input before processing the quotation. The application should validate against permissible ranges (e.g., >0% and ≤ allowed limit) and reject negative or invalid numeric values. It is recommended to enforce numeric constraints at the database or API layer instead of relying solely on UI validation. Additionally, audit logging should be enabled to detect abnormal commission behavior to strengthen fraud monitoring.
 
-No input validation or domain whitelisting for the configuration parameter -altweb.
+📚 References
 
-🛡️ Mitigation Recommendations
+OWASP Business Logic Security Testing
+https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Business_Logic_Testing
 
-✔ Validate and restrict URLs passed into the application.
-✔ Allow only approved domains using a whitelist (e.g., *.corpdomain.com).
-✔ Reject or sanitize external domains.
-✔ Implement digital signing on .bat files.
-✔ Prevent client from acting as a general browser.
-✔ Application should verify backend hostname and reject unauthorized sources.
+OWASP Input Validation Cheat Sheet
+https://owasp.org/www-community/controls/Input_Validation
 
-📚 Reference Links
-
-OWASP Input Validation: https://owasp.org/www-community/Injection_Prevention_Cheat_Sheet
-
-OWASP Improper Input Validation: https://owasp.org/www-project-top-ten/2017/A1_2017-Injection
-
-OWASP Business Logic Issues: https://owasp.org/www-project-web-security-testing-guide/latest
+OWASP Data Validation Principles
+https://owasp.org/www-project-cheat-sheets/cheatsheets/Input_Validation_Cheat_Sheet.html
