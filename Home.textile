@@ -1,59 +1,59 @@
-Business Logic Bypass – Acceptance of Invalid Negative Commission Value via Parameter Manipulation
+Business Logic Bypass – Unauthorized Modification of Bond Maturity Date via Parameter Manipulation
 
 📝 Description
 
-It was observed that the application does not enforce server-side validation on the commission percentage parameter submitted while creating a quotation. Normally, the commission value is expected to be a positive percentage (e.g., 1%, 2%, 10%, etc.), as determined by the salesperson. However, after intercepting the request using Burp Suite, the commission parameter can be altered to a negative value such as "-5%" or "-10%". The server accepts the manipulated input and processes the quotation with the negative commission value. This indicates missing validation of financial parameters and allows exploitation of business logic to manipulate financial computations.
+It was observed that the application accepts manipulated bond maturity dates through client-side parameter tampering. When a quotation is submitted, the maturity date is auto-populated by the system (e.g., maturity year 2028). The request was intercepted using Burp Suite, and the maturity date parameter was modified to a different value (e.g., 2025). The manipulated request was accepted by the application and reflected as valid data in the quotation. This demonstrates that the server does not validate the maturity date and relies on client-side input for a critical financial field. Since the maturity date impacts risk exposure, pricing, and financial reporting, accepting modified values leads to significant business logic compromise.
 
 🎯 Impact
 
-Negative commission values can be used to artificially reduce quotation pricing.
+Unauthorized modification of bond maturity periods.
 
-Opportunity for financial fraud, mispricing, and revenue loss.
+Incorrect pricing, risk evaluation, yield calculations, and market exposure.
 
-Incorrect financial reporting and profit calculation.
+Potential violations of financial regulatory requirements.
 
-Manipulation of downstream calculations such as charges, fees, projected income, and risk profiling.
+Business fraud risk due to unreal maturity terms.
 
-Audit trail and financial compliance violations due to invalid data records.
+Data integrity loss affecting financial computations and audit trails.
 
 Severity: High
 
 🧪 Proof of Concept (PoC) Steps
 
-Login to the application as a salesperson and create a quotation.
+Login as a salesperson and submit a quotation.
 
-Select a valid commission percentage (e.g., 5%).
+Observe the maturity date populated by the UI (e.g., 2028).
 
-Intercept the quotation submission request in Burp Suite.
+Intercept the request in Burp Suite before submission.
 
-Identify the commission field, for example:
+Locate maturity date parameter, for example:
 
-"CommissionPercent": "5"
-
-
-Modify the value to a negative value such as:
-
-"CommissionPercent": "-10"
+"MaturityDate": "2028-05-22"
 
 
-Forward the manipulated request to the server.
+Modify the date to an earlier invalid value, such as:
 
-The system accepts the quotation and registers it with a negative commission percentage.
+"MaturityDate": "2025-05-22"
+
+
+Forward the request to the server.
+
+The server accepts and stores the manipulated maturity date in the quotation.
 
 Outcome:
-The application is processing invalid negative commission values due to lack of server-side validation.
+Application accepts unauthorized maturity date changes due to lack of server-side validation.
 
 🛡️ Mitigation
 
-It is recommended to implement strict server-side validation on the commission percentage input before processing the quotation. The application should validate against permissible ranges (e.g., >0% and ≤ allowed limit) and reject negative or invalid numeric values. It is recommended to enforce numeric constraints at the database or API layer instead of relying solely on UI validation. Additionally, audit logging should be enabled to detect abnormal commission behavior to strengthen fraud monitoring.
+It is recommended to validate maturity dates on the server side and apply business rule enforcement to restrict financial parameter manipulation. The maturity date field should be derived and locked by the system, not trusted from client input. It is recommended to restrict maturity values to approved ranges and reject tampered values before persistence. Additionally, audit logging should be enabled to track all maturity changes and alert abnormal or unauthorized values.
 
 📚 References
 
 OWASP Business Logic Security Testing
 https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Business_Logic_Testing
 
-OWASP Input Validation Cheat Sheet
+OWASP Input Validation
 https://owasp.org/www-community/controls/Input_Validation
 
-OWASP Data Validation Principles
-https://owasp.org/www-project-cheat-sheets/cheatsheets/Input_Validation_Cheat_Sheet.html
+OWASP Broken Access Control
+https://owasp.org/Top10/A01_2021-Broken_Access_Control/
