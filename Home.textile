@@ -12,3 +12,12 @@ ${alert(1)}
 data:text/html;base64,PHN2ZyBvbmxvYWQ9YWxlcnQoMSk+
 ");alert(1);// 
 '};alert(1);// 
+
+{{7*7}}
+${7*7}
+${{7*7}}
+#{7*7} 
+${7*'7'}
+{{7*'7'}}
+<%= 7*7 %>
+{{4*4}}[[5*5]]
