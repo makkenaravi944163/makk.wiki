@@ -22,3 +22,227 @@ ${7*'7'}
 <%= 7*7 %>
 {{4*4}}[[5*5]]
 It is recommended to use java.security.SecureRandom in Java,System.Security.Cryptography.RandomNumberGenerator in C#,and window.crypto.getRandomValues() in TypeScript (superset of JavaScript), as these APIs provide cryptographically strong random number generators (RNGs).
+
+
+
+1. File Upload Security Test Cases (Critical)
+1.1 File Type Validation
+
+Upload non-image files renamed as logo (e.g., .php, .jsp, .exe, .js → .png)
+
+Upload mixed-extension files (logo.png.jsp, logo.jpg.php)
+
+Upload files with uppercase/lowercase bypass (.PNG, .Png)
+
+Upload files with double dots (logo..png)
+
+Upload files with null byte injection (logo.png%00.jsp)
+
+1.2 MIME Type Bypass
+
+Change Content-Type header manually (e.g., image/png for non-image)
+
+Upload valid image header + malicious payload
+
+Upload polyglot files (image + script)
+
+1.3 Malicious Content Upload
+
+SVG with embedded JavaScript (XSS)
+
+Image with embedded HTML/JS metadata
+
+PDF with JavaScript payload
+
+HTML file uploaded as embedded document
+
+ZIP bomb renamed as image
+
+1.4 File Size & DoS
+
+Upload very large files (resource exhaustion)
+
+Upload multiple large files concurrently
+
+Upload corrupted image files
+
+2. Stored XSS & Injection Test Cases
+2.1 Display Name Field
+
+Stored XSS payloads:
+
+<script>alert(1)</script>
+
+"><img src=x onerror=alert(1)>
+
+HTML injection
+
+JavaScript event handler injection
+
+Unicode-encoded XSS
+
+Long input to test buffer limits
+
+2.2 Logo URL Field (High Risk)
+
+JavaScript URLs:
+
+javascript:alert(1)
+
+Data URLs:
+
+data:text/html,<script>alert(1)</script>
+
+External attacker-controlled URLs
+
+Internal IP URLs (SSRF):
+
+http://127.0.0.1
+
+http://localhost
+
+Cloud metadata URLs (if backend fetches logo):
+
+http://169.254.169.254
+
+2.3 Comments Field
+
+Stored XSS
+
+HTML injection
+
+SQL injection payloads
+
+Log injection payloads
+
+Large input to test truncation and storage handling
+
+3. Authorization & Access Control Test Cases
+3.1 Role-Based Access
+
+Verify non-admin roles cannot access “Add Content”
+
+Direct URL access without proper role
+
+API-level access using lower-privilege user
+
+Modify role parameter in request to bypass UI restriction
+
+3.2 Content Ownership
+
+Modify or replace content uploaded by another admin
+
+Approve or assign content uploaded by another user
+
+Delete or overwrite approved content
+
+4. Workflow & Business Logic Test Cases
+4.1 Approval Workflow Bypass
+
+Upload content and directly mark as approved via API
+
+Assign unapproved content to a deal
+
+Modify content after approval
+
+Replace file while keeping approved status
+
+Reuse rejected content in live deals
+
+4.2 Mandatory Field Enforcement
+
+Submit form without required fields using request tampering
+
+Remove Select Category or Document Type in request
+
+Submit without file but with metadata
+
+Submit with mismatched document type and file type
+
+5. IDOR & Data Exposure
+
+Access uploaded logos using predictable IDs/URLs
+
+Download other deals’ embedded documents
+
+Enumerate content IDs
+
+Access unapproved content directly via URL
+
+Access deleted content via old links
+
+6. Email Template Abuse (Logo URL Impact)
+
+Inject malicious logo URL and trigger email send
+
+Test whether logo URL loads in:
+
+Email clients
+
+Webmail previews
+
+Test phishing via external logo replacement
+
+Modify logo after email approval and resend email
+
+7. API & Request Manipulation
+
+Tamper request parameters:
+
+Category
+
+Document Type
+
+File ID
+
+Replay upload request
+
+Upload same content multiple times
+
+Upload content under different deal context
+
+Test missing CSRF token protection
+
+8. Security Headers & Content Rendering
+
+Check if uploaded images execute JS in browser
+
+Verify CSP enforcement
+
+Test clickjacking via embedded content
+
+Test MIME sniffing (X-Content-Type-Options)
+
+9. Audit & Logging Test Cases
+
+Verify content upload actions are logged
+
+Verify approval/rejection actions are logged
+
+Test log injection via Comments field
+
+Verify user ID and timestamp accuracy in logs
+
+10. Compliance & Data Integrity
+
+Upload restricted brand/logos without validation
+
+Upload misleading or spoofed logos
+
+Modify logo used in live IPO deal
+
+Check rollback capability after malicious upload
+
+High-Risk Findings You Are Likely to Discover
+
+Stored XSS via Logo URL or Display Name
+
+Arbitrary file upload
+
+SVG-based XSS
+
+Approval workflow bypass
+
+IDOR on embedded documents
+
+Email phishing via external logo URLs
