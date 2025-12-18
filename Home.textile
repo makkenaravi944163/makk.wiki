@@ -246,3 +246,9 @@ Approval workflow bypass
 IDOR on embedded documents
 
 Email phishing via external logo URLs
+
+
+
+
+
+https://tmpfiles.org/15976324/svgxss.png
