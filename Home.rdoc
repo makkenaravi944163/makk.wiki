@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Embedded Document Test</title>
+</head>
+<body>
+  <h1>Embedded HTML Test</h1>
+  <script>
+    alert('XSS executed from embedded HTML document');
+  </script>
+</body>
+</html>* * 
