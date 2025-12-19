@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+123<!DOCTYPE html>
 <html>
 <head>
   <title>Embedded Document Test</title>
@@ -9,4 +9,4 @@
     alert('XSS executed from embedded HTML document');
   </script>
 </body>
-</html>
+<12html>
