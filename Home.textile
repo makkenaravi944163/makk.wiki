@@ -1,8 +1,1 @@
-{{7*7}}
-${7*7}
-${{7*7}}
-#{7*7} 
-${7*'7'}
-{{7*'7'}}
-<%= 7*7 %>
-{{4*4}} [[5*5]]
+Broken Authentication Due to Cached Company Credentials
