@@ -1,90 +1,71 @@
 Vulnerability Title
 
-Business Logic Validation Bypass Allowing Negative Offer Price via Request Manipulation
+Email Flooding Due to Lack of Rate Limiting on Communication Functionality
 
 Description
 
-It was observed that the application enforces client-side validation to prevent negative values for the Offer Price field during deal creation and update. When a negative value is entered directly in the UI, the application correctly blocks the input.
+It was observed that the application allows users to send emails through the Communication functionality without enforcing any rate limiting, throttling, or abuse prevention controls. A user can trigger the email-sending function repeatedly in a short period of time, resulting in multiple emails being sent to the same recipient(s).
 
-However, by submitting a valid positive offer price, intercepting the update request using an intercepting proxy, and modifying the offer price parameter to a negative value, the application accepts and processes the manipulated request. This demonstrates that input validation for critical financial fields is enforced only at the client side and is missing or insufficient on the server side.
+The application does not restrict the number of emails that can be sent per user, per deal, per recipient, or within a defined time window. This allows an attacker or malicious user to abuse the communication feature to flood recipients with excessive emails.
 
-This results in a Business Logic Validation Bypass and Improper Input Validation vulnerability.
+This constitutes an Email Flooding / Denial-of-Service (DoS) via Application Logic Abuse vulnerability.
 
 Impact
 
-Unauthorized insertion of invalid financial values into deal configuration.
+Recipients may be overwhelmed with excessive emails, leading to denial of service at the user level.
 
-Risk of incorrect share allocation and financial calculations.
+Increased risk of the application being flagged for spam or blacklisted by email service providers.
 
-Potential financial discrepancies and reporting inaccuracies.
+Reputational damage due to misuse of official system-generated emails.
 
-Violation of financial and regulatory controls governing IPO pricing.
+Potential operational disruption for Service Center and Ops teams handling user complaints.
 
-Undermines data integrity and trust in deal management workflows.
+Increased infrastructure and email delivery costs due to uncontrolled email volume.
 
 Severity
 
-High
+Medium
+(Severity may increase if exploitable by low-privileged users or exposed externally.)
 
 Proof of Concept (PoC) Steps
 
-Log in to the application with a user authorized to create or update deals.
+Log in to the application with a user who has access to the Communication feature.
 
-Navigate to the Create Deal / Update Deal page.
+Navigate to the section where emails can be sent (e.g., Participant Monitor → New Communication).
 
-Enter a valid positive value in the Offer Price field.
+Select a participant or group of participants.
 
-Click Update and intercept the request using Burp Suite.
+Send an email using the communication feature.
 
-In the intercepted request, locate the offer price parameter, for example:
+Repeat the same action multiple times in rapid succession, either:
 
-"offerPrice": 20
+By manually clicking the send button multiple times, or
 
+By intercepting and replaying the email-sending request using an intercepting proxy (e.g., Burp Suite).
 
-Modify the value to a negative number:
+Observe that multiple emails are delivered to the recipient(s) without any restriction or warning.
 
-"offerPrice": -20
-
-
-Forward the modified request to the server.
-
-Observe that the application accepts the request.
-
-Verify that the deal is updated with a negative offer price.
+Verify that no rate limit, cooldown, or blocking mechanism is enforced.
 
 Recommendation
 
-It is recommended to implement strict server-side validation for all financial and numeric input fields.
+It is recommended to implement rate limiting and abuse prevention controls on all email communication functionalities.
 
 Specifically:
 
-Enforce minimum and maximum value constraints on the backend for the Offer Price field.
+Enforce rate limits per user, per recipient, and per deal.
 
-Reject any request containing negative or invalid financial values.
+Implement cooldown periods between consecutive email sends.
 
-Do not rely solely on client-side validation for business-critical logic.
+Add server-side validation to prevent duplicate or excessive email requests.
 
-Implement centralized validation rules for deal creation and update APIs.
+Introduce monitoring and alerting for abnormal email activity.
 
-Add integrity checks and monitoring for anomalous pricing values.
+Implement CAPTCHA or approval workflows if bulk communication is required.
+
+Log all email-sending actions for audit and abuse detection.
 
 References
 
 OWASP Top 10 – A04: Insecure Design
 https://owasp.org/Top10/A04_2021-Insecure_Design/
-
-OWASP Top 10 – A01: Broken Access Control (Business Logic Abuse)
-https://owasp.org/Top10/A01_2021-Broken_Access_Control/
-
-OWASP Web Security Testing Guide – Business Logic Testing
-https://owasp.org/www-project-web-security-testing-guide/
-
-CWE-20: Improper Input Validation
-https://cwe.mitre.org/data/definitions/20.html
-
-CWE-840: Business Logic Errors
-https://cwe.mitre.org/data/definitions/840.html
-
-If you want, I can also:
-
-Add CVSS v3.1 scoring
