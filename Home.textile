@@ -1,110 +1,90 @@
 Vulnerability Title
 
-Information Disclosure via Exposed Diagnostic / Environment Endpoint
+Business Logic Validation Bypass Allowing Negative Offer Price via Request Manipulation
 
 Description
 
-It was observed that the application exposes an internal diagnostic endpoint (/dsp/info) which discloses detailed system, environment, and runtime information without proper access control. When accessed through a browser, this endpoint reveals sensitive internal details such as server hostname, environment type, operating system version, Java version, JVM memory statistics, CPU usage, thread counts, and process-level metrics.
+It was observed that the application enforces client-side validation to prevent negative values for the Offer Price field during deal creation and update. When a negative value is entered directly in the UI, the application correctly blocks the input.
 
-This information is returned in clear text and is accessible without any authentication or authorization checks. The exposed data provides deep visibility into the internal infrastructure and runtime characteristics of the application, which should not be accessible to end users or unauthenticated parties.
+However, by submitting a valid positive offer price, intercepting the update request using an intercepting proxy, and modifying the offer price parameter to a negative value, the application accepts and processes the manipulated request. This demonstrates that input validation for critical financial fields is enforced only at the client side and is missing or insufficient on the server side.
 
-This constitutes an Information Disclosure vulnerability and indicates improper security hardening of internal monitoring or debug endpoints.
+This results in a Business Logic Validation Bypass and Improper Input Validation vulnerability.
 
 Impact
 
-Disclosure of sensitive internal infrastructure details, including:
+Unauthorized insertion of invalid financial values into deal configuration.
 
-Server hostnames and internal domains
+Risk of incorrect share allocation and financial calculations.
 
-Operating system and kernel version
+Potential financial discrepancies and reporting inaccuracies.
 
-Java and JVM runtime versions
+Violation of financial and regulatory controls governing IPO pricing.
 
-Memory allocation, heap usage, and garbage collection statistics
-
-CPU usage, thread count, and process limits
-
-Enables attackers to fingerprint the application stack and underlying infrastructure.
-
-Facilitates targeted attacks such as:
-
-Version-specific exploits
-
-Denial-of-Service planning based on memory and thread limits
-
-Lateral movement preparation using exposed internal hostnames
-
-Increases overall attack surface and weakens the security posture of the application.
+Undermines data integrity and trust in deal management workflows.
 
 Severity
 
-Medium to High
-(Severity may increase if the endpoint is accessible in production environments.)
+High
 
 Proof of Concept (PoC) Steps
 
-Open a web browser.
+Log in to the application with a user authorized to create or update deals.
 
-Navigate to the following endpoint:
+Navigate to the Create Deal / Update Deal page.
 
-https://<application-domain>/dsp/info
+Enter a valid positive value in the Offer Price field.
+
+Click Update and intercept the request using Burp Suite.
+
+In the intercepted request, locate the offer price parameter, for example:
+
+"offerPrice": 20
 
 
-Observe that the application responds with detailed system and environment information.
+Modify the value to a negative number:
 
-Verify that no authentication or authorization is required to access this endpoint.
+"offerPrice": -20
 
-Confirm exposure of internal details such as:
 
-Server name and environment
+Forward the modified request to the server.
 
-OS and Java version
+Observe that the application accepts the request.
 
-JVM memory usage
-
-CPU and thread statistics
+Verify that the deal is updated with a negative offer price.
 
 Recommendation
 
-It is recommended to restrict access to all diagnostic, health, and environment information endpoints.
+It is recommended to implement strict server-side validation for all financial and numeric input fields.
 
 Specifically:
 
-Disable or remove the /dsp/info endpoint in non-development environments.
+Enforce minimum and maximum value constraints on the backend for the Offer Price field.
 
-Enforce strict authentication and role-based authorization if such endpoints are required for operational purposes.
+Reject any request containing negative or invalid financial values.
 
-Ensure diagnostic endpoints are accessible only from trusted internal networks.
+Do not rely solely on client-side validation for business-critical logic.
 
-Avoid exposing detailed system metrics and internal configuration details in application responses.
+Implement centralized validation rules for deal creation and update APIs.
 
-Perform a review to identify and secure similar debug or monitoring endpoints.
+Add integrity checks and monitoring for anomalous pricing values.
 
 References
 
-OWASP Top 10 – A02: Cryptographic Failures (Information Exposure context)
-https://owasp.org/Top10/A02_2021-Cryptographic_Failures/
+OWASP Top 10 – A04: Insecure Design
+https://owasp.org/Top10/A04_2021-Insecure_Design/
 
-OWASP Top 10 – A05: Security Misconfiguration
-https://owasp.org/Top10/A05_2021-Security_Misconfiguration/
+OWASP Top 10 – A01: Broken Access Control (Business Logic Abuse)
+https://owasp.org/Top10/A01_2021-Broken_Access_Control/
 
-OWASP Web Security Testing Guide – Information Leakage
+OWASP Web Security Testing Guide – Business Logic Testing
 https://owasp.org/www-project-web-security-testing-guide/
 
-CWE-200: Exposure of Sensitive Information to an Unauthorized Actor
-https://cwe.mitre.org/data/definitions/200.html
+CWE-20: Improper Input Validation
+https://cwe.mitre.org/data/definitions/20.html
 
-CWE-215: Information Exposure Through Debug Information
-https://cwe.mitre.org/data/definitions/215.html
+CWE-840: Business Logic Errors
+https://cwe.mitre.org/data/definitions/840.html
 
-If you want, I can additionally:
+If you want, I can also:
 
-Assign CVSS v3.1 scoring
-
-Normalize severity for QA vs Production
-
-Provide a one-line mitigation
-
-Correlate this with security misconfiguration findings
-
-Just let me know.
+Add CVSS v3.1 scoring
