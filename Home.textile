@@ -1,71 +1,77 @@
 Vulnerability Title
 
-Email Flooding Due to Lack of Rate Limiting on Communication Functionality
+Transmission of User Credentials in Clear Text
 
 Description
 
-It was observed that the application allows users to send emails through the Communication functionality without enforcing any rate limiting, throttling, or abuse prevention controls. A user can trigger the email-sending function repeatedly in a short period of time, resulting in multiple emails being sent to the same recipient(s).
+It was observed that when users authenticate to the application, the login credentials (such as username and password) are transmitted in clear text within the HTTP request. By intercepting the authentication request using an intercepting proxy tool (e.g., Burp Suite), the credentials can be directly viewed in readable form.
 
-The application does not restrict the number of emails that can be sent per user, per deal, per recipient, or within a defined time window. This allows an attacker or malicious user to abuse the communication feature to flood recipients with excessive emails.
+This indicates that sensitive authentication data is not being adequately protected during transmission. The application either does not enforce secure transport mechanisms or fails to properly secure credential handling, exposing user credentials to potential interception.
 
-This constitutes an Email Flooding / Denial-of-Service (DoS) via Application Logic Abuse vulnerability.
+This results in a Sensitive Information Exposure vulnerability.
 
 Impact
 
-Recipients may be overwhelmed with excessive emails, leading to denial of service at the user level.
+Attackers with network access can intercept and read user credentials.
 
-Increased risk of the application being flagged for spam or blacklisted by email service providers.
+Compromise of user accounts, including privileged accounts, is possible.
 
-Reputational damage due to misuse of official system-generated emails.
+Risk of credential reuse attacks if users use the same password across systems.
 
-Potential operational disruption for Service Center and Ops teams handling user complaints.
+Potential escalation to full application compromise.
 
-Increased infrastructure and email delivery costs due to uncontrolled email volume.
+Serious compliance and regulatory concerns, especially for a financial application.
 
 Severity
 
-Medium
-(Severity may increase if exploitable by low-privileged users or exposed externally.)
+Critical
 
 Proof of Concept (PoC) Steps
 
-Log in to the application with a user who has access to the Communication feature.
+Open an intercepting proxy tool such as Burp Suite.
 
-Navigate to the section where emails can be sent (e.g., Participant Monitor → New Communication).
+Configure the browser to route traffic through the proxy.
 
-Select a participant or group of participants.
+Navigate to the application login page.
 
-Send an email using the communication feature.
+Enter valid user credentials and submit the login form.
 
-Repeat the same action multiple times in rapid succession, either:
+Intercept the authentication request in Burp Suite.
 
-By manually clicking the send button multiple times, or
+Observe that the credentials are present in clear text in the request body, for example:
 
-By intercepting and replaying the email-sending request using an intercepting proxy (e.g., Burp Suite).
+username=testuser
+password=Password123
 
-Observe that multiple emails are delivered to the recipient(s) without any restriction or warning.
 
-Verify that no rate limit, cooldown, or blocking mechanism is enforced.
+Confirm that the credentials are readable and not encrypted or hashed.
 
 Recommendation
 
-It is recommended to implement rate limiting and abuse prevention controls on all email communication functionalities.
+It is recommended to ensure that all authentication-related traffic is securely transmitted and protected from interception.
 
 Specifically:
 
-Enforce rate limits per user, per recipient, and per deal.
+Enforce HTTPS (TLS 1.2 or higher) across the entire application.
 
-Implement cooldown periods between consecutive email sends.
+Prevent any authentication requests from being sent over insecure channels.
 
-Add server-side validation to prevent duplicate or excessive email requests.
+Avoid transmitting credentials in clear text under any circumstances.
 
-Introduce monitoring and alerting for abnormal email activity.
+Implement secure authentication mechanisms and follow industry best practices.
 
-Implement CAPTCHA or approval workflows if bulk communication is required.
-
-Log all email-sending actions for audit and abuse detection.
+Conduct a review to ensure no sensitive data is exposed in transit.
 
 References
 
-OWASP Top 10 – A04: Insecure Design
-https://owasp.org/Top10/A04_2021-Insecure_Design/
+OWASP Top 10 – A02: Cryptographic Failures
+https://owasp.org/Top10/A02_2021-Cryptographic_Failures/
+
+OWASP Web Security Testing Guide – Sensitive Data Exposure
+https://owasp.org/www-project-web-security-testing-guide/
+
+CWE-319: Cleartext Transmission of Sensitive Information
+https://cwe.mitre.org/data/definitions/319.html
+
+NIST SP 800-52 – Guidelines for the Selection and Use of TLS
+https://csrc.nist.gov/publications/detail/sp/800-52/rev-2/final
