@@ -1,24 +1,26 @@
 Vulnerability Title
 
-Privilege Escalation via Client-Side Role Manipulation in Deal Management
+Unauthorized Modification of ET-Originated Deals in MS Environment via Request Interception
 
 Description
 
-It was observed that the application enforces role-based access control (RBAC) for deal management, where only users with the Admin role are authorized to create and update deal details, while Service Center Licensed Users and Ops Users are restricted to read-only access.
+It was observed that the application enforces environment-based restrictions for deal management, where deals created in the ET environment are intended to be read-only in the MS environment. As per the business rules, critical fields such as deal size and other configuration parameters should not be editable in MS when the deal originates from ET.
 
-However, by intercepting application traffic and manipulating the user role value in the server response (for example, changing the role from Service Center Licensed User to Admin), a lower-privileged user is able to gain unauthorized administrative access. After performing this response manipulation, the application enables admin-level functionalities in the user interface and allows the user to successfully update deal details.
+However, by intercepting and modifying the HTTP request in the MS environment, it is possible to bypass these restrictions and update deal size and other protected fields for ET-originated deals. The backend accepts the manipulated request and persists the changes, indicating that the application relies on client-side controls or UI restrictions rather than enforcing environment-based authorization and business rules on the server side.
 
-This behavior indicates that authorization checks are not adequately enforced on the server side and that the application is relying on client-side role information to determine access privileges, resulting in a Broken Access Control and Privilege Escalation vulnerability.
+This results in a Broken Access Control and Business Logic Bypass vulnerability.
 
 Impact
 
-Unauthorized users can modify critical IPO deal parameters such as deal size, pricing ranges, timelines, and visibility settings.
+Unauthorized modification of ET-originated deals in the MS environment.
 
-Compromise of business integrity and correctness of IPO deal configurations.
+Violation of environment segregation and data ownership principles.
 
-Potential regulatory and compliance violations due to unauthorized changes in a financial application.
+Risk of incorrect IPO configurations, including incorrect deal size and allocation values.
 
-Complete bypass of the application’s role-based access control mechanism, undermining trust in entitlement enforcement.
+Potential financial, operational, and regulatory impact due to unauthorized data manipulation in a controlled financial workflow.
+
+Undermines trust in system-to-system integration controls between ET and MS environments.
 
 Severity
 
@@ -26,79 +28,47 @@ Critical
 
 Proof of Concept (PoC) Steps
 
-Log in to the application using a Service Center Licensed User account.
+Identify a deal that was created in the ET environment and is visible in the MS environment.
 
-Navigate to the Deals section.
+Log in to the MS environment with a user who has visibility of the deal.
 
-Intercept the application traffic using an intercepting proxy (e.g., Burp Suite).
+Navigate to the deal details page in the MS environment.
 
-Identify the response containing the authenticated user’s role or entitlement information.
+Intercept the HTTP request when attempting to update deal details using an intercepting proxy (e.g., Burp Suite).
 
-Modify the role value in the intercepted response from:
+Modify protected parameters in the request payload, such as:
 
-"role": "SERVICE_CENTER"
+Deal size
 
+Allocation values
 
-to:
+Other restricted deal configuration fields
 
-"role": "ADMIN"
+Forward the modified request to the server.
 
+Observe that the server accepts the request and updates the ET-originated deal.
 
-Forward the modified response to the browser.
-
-Observe that admin-level actions (such as editing or updating deal details) become available.
-
-Modify deal details and submit the changes.
-
-Verify that the application successfully accepts and persists the unauthorized updates.
+Verify that the updated values are reflected in the MS environment.
 
 Recommendation
 
-It is recommended to enforce strict server-side authorization checks for all privileged operations, ensuring that deal creation and update actions are permitted only for users with valid Admin privileges.
+It is recommended to enforce strict server-side validation for environment-based deal ownership and edit restrictions.
 
 Specifically:
 
-Perform role and permission validation on the backend for every sensitive API request.
+Validate the originating environment (ET vs MS) on the backend for every deal update request.
 
-Do not rely on client-side role values or UI controls for authorization decisions.
+Reject any modification attempts on ET-originated deals from the MS environment.
 
-Prevent exposure or modification of role information in client-side responses.
+Implement immutable flags for deal origin that cannot be altered via client input.
 
-Implement centralized RBAC enforcement at the API layer and log all privileged actions for audit and monitoring purposes.
+Enforce business rules at the API layer rather than relying on UI-level controls.
 
-References
-
-OWASP Top 10 – A01: Broken Access Control
-https://owasp.org/Top10/A01_2021-Broken_Access_Control/
-
-OWASP Web Security Testing Guide – Authorization Testing
-https://owasp.org/www-project-web-security-testing-guide/
-
-CWE-284: Improper Access Control
-https://cwe.mitre.org/data/definitions/284.html
-
-CWE-639: Authorization Bypass Through User-Controlled Key
-https://cwe.mitre.org/data/definitions/639.html
-
-If you want, I can now:
-
-Shorten this for executive summary
-
-Add CVSS v3.1 scoring
-
-Convert it to JIRA / ServiceNow ticket format
-
-Provide a single-line mitigation
-
-Just tell me what format you need next.
-
-Add CVSS v3.1 scoring
-
-Below is the CVSS v3.1 scoring added to your existing vulnerability report. The scoring is justified and aligns with the impact you demonstrated.
+Log and monitor unauthorized modification attempts for audit and alerting.
 
 CVSS v3.1 Score
 
-Base Score: 9.6 (Critical)
+Base Score: 9.1 (Critical)
 
 Vector String:
-CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:L
+CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L
