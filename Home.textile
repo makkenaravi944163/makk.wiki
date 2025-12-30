@@ -1,77 +1,91 @@
-Vulnerability Title
-
-Transmission of User Credentials in Clear Text
+Unrestricted File Upload Due to Missing Server-Side File Type Validation
 
 Description
 
-It was observed that when users authenticate to the application, the login credentials (such as username and password) are transmitted in clear text within the HTTP request. By intercepting the authentication request using an intercepting proxy tool (e.g., Burp Suite), the credentials can be directly viewed in readable form.
+It was observed that the application provides an Add Content functionality that allows users to upload documents such as PDF and XML files. While the UI restricts uploads to specific file types, server-side validation is not properly enforced.
 
-This indicates that sensitive authentication data is not being adequately protected during transmission. The application either does not enforce secure transport mechanisms or fails to properly secure credential handling, exposing user credentials to potential interception.
+During testing, a legitimate PDF file upload request was intercepted using an intercepting proxy. The file extension was modified from .pdf to .exe, and the Content-Type header was changed from application/pdf to application/x-msdownload. Despite these manipulations, the application successfully accepted and stored the file without any validation errors.
 
-This results in a Sensitive Information Exposure vulnerability.
+Although the uploaded file could not be downloaded or executed through the application, the system’s acceptance of a disguised executable file indicates inadequate server-side file validation and presents a security risk.
+
+This constitutes an Unrestricted File Upload and Security Misconfiguration vulnerability.
 
 Impact
 
-Attackers with network access can intercept and read user credentials.
+Upload of unauthorized and potentially malicious file types (e.g., executables).
 
-Compromise of user accounts, including privileged accounts, is possible.
+Risk of future exploitation if file handling logic changes or files become accessible.
 
-Risk of credential reuse attacks if users use the same password across systems.
+Potential storage of malware within the application infrastructure.
 
-Potential escalation to full application compromise.
+Violation of secure coding and content handling best practices.
 
-Serious compliance and regulatory concerns, especially for a financial application.
+Increased attack surface for chained attacks (e.g., RCE if file execution paths are later exposed).
 
-Severity
+Risk
 
-Critical
+High
+
+While the file is not currently downloadable or executable, the absence of proper validation represents a latent high-risk condition. If combined with other weaknesses, this could lead to serious compromise.
 
 Proof of Concept (PoC) Steps
 
-Open an intercepting proxy tool such as Burp Suite.
+Log in to the application with a user who has access to the Add Content functionality.
 
-Configure the browser to route traffic through the proxy.
+Navigate to the Add Content or file upload section.
 
-Navigate to the application login page.
+Select a valid PDF file and initiate the upload.
 
-Enter valid user credentials and submit the login form.
+Intercept the upload request using an intercepting proxy (e.g., Burp Suite).
 
-Intercept the authentication request in Burp Suite.
+Modify the file metadata in the intercepted request:
 
-Observe that the credentials are present in clear text in the request body, for example:
+Change the file extension from .pdf to .exe
 
-username=testuser
-password=Password123
+Change the Content-Type header from:
+
+application/pdf
 
 
-Confirm that the credentials are readable and not encrypted or hashed.
+to:
 
-Recommendation
+application/x-msdownload
 
-It is recommended to ensure that all authentication-related traffic is securely transmitted and protected from interception.
+
+Forward the modified request to the server.
+
+Observe that the application accepts the file upload without validation errors.
+
+Verify that the file is stored successfully, even though it cannot be downloaded or executed via the application.
+
+Mitigation
+
+It is recommended to implement strict server-side validation for all uploaded files.
 
 Specifically:
 
-Enforce HTTPS (TLS 1.2 or higher) across the entire application.
+Validate file types based on server-side allowlists, not client-side controls.
 
-Prevent any authentication requests from being sent over insecure channels.
+Verify file content using magic bytes / MIME inspection, not only file extensions.
 
-Avoid transmitting credentials in clear text under any circumstances.
+Reject executable and unsupported file formats explicitly.
 
-Implement secure authentication mechanisms and follow industry best practices.
+Enforce maximum file size limits.
 
-Conduct a review to ensure no sensitive data is exposed in transit.
+Store uploaded files outside the web root.
+
+Rename uploaded files using generated identifiers.
+
+Perform malware scanning on uploaded content.
+
+Log and monitor suspicious upload attempts.
 
 References
 
-OWASP Top 10 – A02: Cryptographic Failures
-https://owasp.org/Top10/A02_2021-Cryptographic_Failures/
+OWASP Top 10 – A05: Security Misconfiguration
+https://owasp.org/Top10/A05_2021-Security_Misconfiguration/
 
-OWASP Web Security Testing Guide – Sensitive Data Exposure
-https://owasp.org/www-project-web-security-testing-guide/
+OWASP Top 10 – A03: Injection (File Upload Abuse)
+https://owasp.org/Top10/A03_2021-Injection/
 
-CWE-319: Cleartext Transmission of Sensitive Information
-https://cwe.mitre.org/data/definitions/319.html
-
-NIST SP 800-52 – Guidelines for the Selection and Use of TLS
-https://csrc.nist.gov/publications/detail/sp/800-52/rev-2/final
+OWASP File Upload Cheat Sheet
