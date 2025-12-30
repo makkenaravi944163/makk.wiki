@@ -1,125 +1,81 @@
-Title
+Vulnerability Title
 
-Email Spoofing Through Unvalidated “From” Field in Invitation Communication API
+Insecure Direct Object Reference (IDOR) Allowing Unauthorized Access to Restricted Deal Details
 
 Description
 
-The application allows an admin user to send invitation emails to participants using the “New Communication” functionality.
-When generating the invitation, the server relies on the fromEmail value submitted by the client-side request. Because this field is not validated or restricted server-side, a user can intercept the request, modify the fromEmail parameter to any arbitrary email address, and successfully send invitations that appear to originate from another user or external identity.
+It was observed that the application enforces deal visibility controls based on user roles, where only deals explicitly permitted by an Admin user should be accessible to Ops and Service Center users. Deals that are not granted visibility are expected to be inaccessible to these lower-privileged roles.
 
-This results in email spoofing, impersonation, and potential social engineering / phishing misuse through a legitimate Morgan Stanley email workflow.
+However, by intercepting the HTTP request used to access deal details and modifying the deal ID parameter in the URL or request payload, an Ops or Service Center user is able to access deal details that were not authorized for their role. The backend processes the manipulated request and returns details of the restricted deal without validating whether the requesting user has permission to view the specified deal ID.
 
-This is a server-side input validation failure and a broken access control issue, because the application trusts unverified client-supplied identity parameters.
+This indicates a lack of object-level authorization checks on the server side, resulting in an Insecure Direct Object Reference (IDOR) and Broken Access Control vulnerability.
 
 Impact
-1. Impersonation of Internal Users
 
-An attacker can impersonate any authorized or unauthorized email identity by changing the fromEmail field. This can mislead recipients into believing communication originated from a legitimate Morgan Stanley employee.
+Unauthorized access to sensitive deal details that are restricted by design.
 
-2. Phishing & Social Engineering
+Exposure of confidential IPO-related data, including deal configuration and business information.
 
-Since the email is sent through the legitimate system infrastructure, it gains high trust. Attackers can use this to distribute malicious content or influence participant behavior (e.g., fake payment notices, fraudulent confirmations).
+Violation of the principle of least privilege and internal access control policies.
 
-3. Reputational & Compliance Risk
+Increased risk of data leakage and potential regulatory or compliance violations in a financial application.
 
-Sending spoofed system-generated emails from unauthorized identities may violate
-SEC, FINRA, and internal communication governance requirements.
-
-4. Audit & Forensic Impact
-
-Spoofed emails bypass internal audit trails and create inaccurate logs regarding sender identity.
+Attackers can enumerate deal IDs to access multiple unauthorized deals.
 
 Severity
 
 High
-(Email spoofing within a regulated financial workflow is a significant security and compliance issue.)
 
-Affected Functionality
+Proof of Steps (PoS) / Proof of Concept (PoC) Steps
 
-Admin Portal → Participant Monitor → New Communication
+Log in to the application using an Ops or Service Center user account.
 
-Any API endpoint responsible for generating / triggering invitation emails.
+Access a deal that is legitimately visible to the logged-in user.
 
-Proof of Concept (PoC)
-Prerequisites
+Intercept the request used to fetch the deal details using an intercepting proxy (e.g., Burp Suite).
 
-Admin user access
+Identify the deal identifier in the request, for example:
 
-Ability to intercept and modify HTTP requests (Burp, OWASP ZAP)
-
-Steps
-
-Log in as Admin.
-
-Open Participant Monitor → Select a participant → Click “New Communication”.
-
-Before clicking send, start Burp Proxy/ZAP.
-
-Submit the email normally; the request is captured.
-
-In the captured POST request, locate the field:
-
-"fromEmail": "admin@example.com"
+/deal/details?dealId=12345
 
 
-Modify it to any arbitrary email:
+Modify the dealId value to another deal ID that is not authorized for the current user:
 
-"fromEmail": "ceo@morganstanley.com"
+/deal/details?dealId=67890
 
 
 Forward the modified request to the server.
 
-The participant receives an email showing the spoofed “From” address.
+Observe that the server responds with the details of the unauthorized deal.
 
-Result
+Verify that the deal is visible even though it was not granted access by an Admin user.
 
-The application accepts and processes the spoofed email field, demonstrating full exploitation.
+Recommendation
 
-Root Cause
+It is recommended to implement strict server-side object-level authorization checks for all deal access requests.
 
-The server trusts client-side values for identity-sensitive fields.
+Specifically:
 
-No server-side validation exists to restrict the fromEmail to system-owned, authenticated email identities.
+Validate that the authenticated user has explicit permission to access the requested deal ID.
 
-Recommended Mitigation
-1. Enforce Server-Side Validation
+Enforce deal visibility rules at the backend rather than relying on UI restrictions.
 
-The backend must define and control the fromEmail value.
+Prevent direct access to deal objects unless ownership or authorization is verified.
 
-Only allow system-generated, whitelisted “from” addresses.
+Implement centralized access control checks for all deal-related APIs.
 
-Ignore or reject any client-supplied fromEmail.
-
-2. Remove fromEmail from Request Payload
-
-Hardcode the sender identity based on:
-
-Authenticated user role
-
-System-configured email addresses
-This prevents tampering entirely.
-
-3. Implement Digital Signing / DKIM Validation
-
-Ensure outgoing emails are signed with DKIM and enforce that only system accounts can send through the email service.
-
-4. Strict Logging and Audit
-
-Record the authenticated sender, not the spoofed fromEmail.
-
-5. Validate Email Headers at Gateway
-
-Mail server should reject spoofed headers not matching authorized sending identities.
+Add monitoring and logging for unauthorized or abnormal deal access attempts.
 
 References
 
-OWASP: Broken Access Control
-https://owasp.org/Top10/A01_2021-Broken_Access_Control
+OWASP Top 10 – A01: Broken Access Control
+https://owasp.org/Top10/A01_2021-Broken_Access_Control/
 
-OWASP: Injection / Email Header Injection
-https://owasp.org/www-community/vulnerabilities/Email_Injection
+OWASP Web Security Testing Guide – IDOR Testing
+https://owasp.org/www-project-web-security-testing-guide/
 
-NIST SP 800-53: AC-4 Information Flow Enforcement
+CWE-639: Authorization Bypass Through User-Controlled Key
+https://cwe.mitre.org/data/definitions/639.html
 
-CWE-601: Trusting user-controlled input for identity fields
-https://cwe.mitre.org/data/definitions/601.html
+CWE-284: Improper Access Control
+https://cwe.mitre.org/data/definitions/284.html
