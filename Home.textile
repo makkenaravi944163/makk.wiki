@@ -1,74 +1,125 @@
-Vulnerability Title
+Title
 
-Unauthorized Modification of ET-Originated Deals in MS Environment via Request Interception
+Email Spoofing Through Unvalidated “From” Field in Invitation Communication API
 
 Description
 
-It was observed that the application enforces environment-based restrictions for deal management, where deals created in the ET environment are intended to be read-only in the MS environment. As per the business rules, critical fields such as deal size and other configuration parameters should not be editable in MS when the deal originates from ET.
+The application allows an admin user to send invitation emails to participants using the “New Communication” functionality.
+When generating the invitation, the server relies on the fromEmail value submitted by the client-side request. Because this field is not validated or restricted server-side, a user can intercept the request, modify the fromEmail parameter to any arbitrary email address, and successfully send invitations that appear to originate from another user or external identity.
 
-However, by intercepting and modifying the HTTP request in the MS environment, it is possible to bypass these restrictions and update deal size and other protected fields for ET-originated deals. The backend accepts the manipulated request and persists the changes, indicating that the application relies on client-side controls or UI restrictions rather than enforcing environment-based authorization and business rules on the server side.
+This results in email spoofing, impersonation, and potential social engineering / phishing misuse through a legitimate Morgan Stanley email workflow.
 
-This results in a Broken Access Control and Business Logic Bypass vulnerability.
+This is a server-side input validation failure and a broken access control issue, because the application trusts unverified client-supplied identity parameters.
 
 Impact
+1. Impersonation of Internal Users
 
-Unauthorized modification of ET-originated deals in the MS environment.
+An attacker can impersonate any authorized or unauthorized email identity by changing the fromEmail field. This can mislead recipients into believing communication originated from a legitimate Morgan Stanley employee.
 
-Violation of environment segregation and data ownership principles.
+2. Phishing & Social Engineering
 
-Risk of incorrect IPO configurations, including incorrect deal size and allocation values.
+Since the email is sent through the legitimate system infrastructure, it gains high trust. Attackers can use this to distribute malicious content or influence participant behavior (e.g., fake payment notices, fraudulent confirmations).
 
-Potential financial, operational, and regulatory impact due to unauthorized data manipulation in a controlled financial workflow.
+3. Reputational & Compliance Risk
 
-Undermines trust in system-to-system integration controls between ET and MS environments.
+Sending spoofed system-generated emails from unauthorized identities may violate
+SEC, FINRA, and internal communication governance requirements.
+
+4. Audit & Forensic Impact
+
+Spoofed emails bypass internal audit trails and create inaccurate logs regarding sender identity.
 
 Severity
 
-Critical
+High
+(Email spoofing within a regulated financial workflow is a significant security and compliance issue.)
 
-Proof of Concept (PoC) Steps
+Affected Functionality
 
-Identify a deal that was created in the ET environment and is visible in the MS environment.
+Admin Portal → Participant Monitor → New Communication
 
-Log in to the MS environment with a user who has visibility of the deal.
+Any API endpoint responsible for generating / triggering invitation emails.
 
-Navigate to the deal details page in the MS environment.
+Proof of Concept (PoC)
+Prerequisites
 
-Intercept the HTTP request when attempting to update deal details using an intercepting proxy (e.g., Burp Suite).
+Admin user access
 
-Modify protected parameters in the request payload, such as:
+Ability to intercept and modify HTTP requests (Burp, OWASP ZAP)
 
-Deal size
+Steps
 
-Allocation values
+Log in as Admin.
 
-Other restricted deal configuration fields
+Open Participant Monitor → Select a participant → Click “New Communication”.
+
+Before clicking send, start Burp Proxy/ZAP.
+
+Submit the email normally; the request is captured.
+
+In the captured POST request, locate the field:
+
+"fromEmail": "admin@example.com"
+
+
+Modify it to any arbitrary email:
+
+"fromEmail": "ceo@morganstanley.com"
+
 
 Forward the modified request to the server.
 
-Observe that the server accepts the request and updates the ET-originated deal.
+The participant receives an email showing the spoofed “From” address.
 
-Verify that the updated values are reflected in the MS environment.
+Result
 
-Recommendation
+The application accepts and processes the spoofed email field, demonstrating full exploitation.
 
-It is recommended to enforce strict server-side validation for environment-based deal ownership and edit restrictions.
+Root Cause
 
-Specifically:
+The server trusts client-side values for identity-sensitive fields.
 
-Validate the originating environment (ET vs MS) on the backend for every deal update request.
+No server-side validation exists to restrict the fromEmail to system-owned, authenticated email identities.
 
-Reject any modification attempts on ET-originated deals from the MS environment.
+Recommended Mitigation
+1. Enforce Server-Side Validation
 
-Implement immutable flags for deal origin that cannot be altered via client input.
+The backend must define and control the fromEmail value.
 
-Enforce business rules at the API layer rather than relying on UI-level controls.
+Only allow system-generated, whitelisted “from” addresses.
 
-Log and monitor unauthorized modification attempts for audit and alerting.
+Ignore or reject any client-supplied fromEmail.
 
-CVSS v3.1 Score
+2. Remove fromEmail from Request Payload
 
-Base Score: 9.1 (Critical)
+Hardcode the sender identity based on:
 
-Vector String:
-CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L
+Authenticated user role
+
+System-configured email addresses
+This prevents tampering entirely.
+
+3. Implement Digital Signing / DKIM Validation
+
+Ensure outgoing emails are signed with DKIM and enforce that only system accounts can send through the email service.
+
+4. Strict Logging and Audit
+
+Record the authenticated sender, not the spoofed fromEmail.
+
+5. Validate Email Headers at Gateway
+
+Mail server should reject spoofed headers not matching authorized sending identities.
+
+References
+
+OWASP: Broken Access Control
+https://owasp.org/Top10/A01_2021-Broken_Access_Control
+
+OWASP: Injection / Email Header Injection
+https://owasp.org/www-community/vulnerabilities/Email_Injection
+
+NIST SP 800-53: AC-4 Information Flow Enforcement
+
+CWE-601: Trusting user-controlled input for identity fields
+https://cwe.mitre.org/data/definitions/601.html
