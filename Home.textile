@@ -1,81 +1,110 @@
 Vulnerability Title
 
-Insecure Direct Object Reference (IDOR) Allowing Unauthorized Access to Restricted Deal Details
+Information Disclosure via Exposed Diagnostic / Environment Endpoint
 
 Description
 
-It was observed that the application enforces deal visibility controls based on user roles, where only deals explicitly permitted by an Admin user should be accessible to Ops and Service Center users. Deals that are not granted visibility are expected to be inaccessible to these lower-privileged roles.
+It was observed that the application exposes an internal diagnostic endpoint (/dsp/info) which discloses detailed system, environment, and runtime information without proper access control. When accessed through a browser, this endpoint reveals sensitive internal details such as server hostname, environment type, operating system version, Java version, JVM memory statistics, CPU usage, thread counts, and process-level metrics.
 
-However, by intercepting the HTTP request used to access deal details and modifying the deal ID parameter in the URL or request payload, an Ops or Service Center user is able to access deal details that were not authorized for their role. The backend processes the manipulated request and returns details of the restricted deal without validating whether the requesting user has permission to view the specified deal ID.
+This information is returned in clear text and is accessible without any authentication or authorization checks. The exposed data provides deep visibility into the internal infrastructure and runtime characteristics of the application, which should not be accessible to end users or unauthenticated parties.
 
-This indicates a lack of object-level authorization checks on the server side, resulting in an Insecure Direct Object Reference (IDOR) and Broken Access Control vulnerability.
+This constitutes an Information Disclosure vulnerability and indicates improper security hardening of internal monitoring or debug endpoints.
 
 Impact
 
-Unauthorized access to sensitive deal details that are restricted by design.
+Disclosure of sensitive internal infrastructure details, including:
 
-Exposure of confidential IPO-related data, including deal configuration and business information.
+Server hostnames and internal domains
 
-Violation of the principle of least privilege and internal access control policies.
+Operating system and kernel version
 
-Increased risk of data leakage and potential regulatory or compliance violations in a financial application.
+Java and JVM runtime versions
 
-Attackers can enumerate deal IDs to access multiple unauthorized deals.
+Memory allocation, heap usage, and garbage collection statistics
+
+CPU usage, thread count, and process limits
+
+Enables attackers to fingerprint the application stack and underlying infrastructure.
+
+Facilitates targeted attacks such as:
+
+Version-specific exploits
+
+Denial-of-Service planning based on memory and thread limits
+
+Lateral movement preparation using exposed internal hostnames
+
+Increases overall attack surface and weakens the security posture of the application.
 
 Severity
 
-High
+Medium to High
+(Severity may increase if the endpoint is accessible in production environments.)
 
-Proof of Steps (PoS) / Proof of Concept (PoC) Steps
+Proof of Concept (PoC) Steps
 
-Log in to the application using an Ops or Service Center user account.
+Open a web browser.
 
-Access a deal that is legitimately visible to the logged-in user.
+Navigate to the following endpoint:
 
-Intercept the request used to fetch the deal details using an intercepting proxy (e.g., Burp Suite).
-
-Identify the deal identifier in the request, for example:
-
-/deal/details?dealId=12345
+https://<application-domain>/dsp/info
 
 
-Modify the dealId value to another deal ID that is not authorized for the current user:
+Observe that the application responds with detailed system and environment information.
 
-/deal/details?dealId=67890
+Verify that no authentication or authorization is required to access this endpoint.
 
+Confirm exposure of internal details such as:
 
-Forward the modified request to the server.
+Server name and environment
 
-Observe that the server responds with the details of the unauthorized deal.
+OS and Java version
 
-Verify that the deal is visible even though it was not granted access by an Admin user.
+JVM memory usage
+
+CPU and thread statistics
 
 Recommendation
 
-It is recommended to implement strict server-side object-level authorization checks for all deal access requests.
+It is recommended to restrict access to all diagnostic, health, and environment information endpoints.
 
 Specifically:
 
-Validate that the authenticated user has explicit permission to access the requested deal ID.
+Disable or remove the /dsp/info endpoint in non-development environments.
 
-Enforce deal visibility rules at the backend rather than relying on UI restrictions.
+Enforce strict authentication and role-based authorization if such endpoints are required for operational purposes.
 
-Prevent direct access to deal objects unless ownership or authorization is verified.
+Ensure diagnostic endpoints are accessible only from trusted internal networks.
 
-Implement centralized access control checks for all deal-related APIs.
+Avoid exposing detailed system metrics and internal configuration details in application responses.
 
-Add monitoring and logging for unauthorized or abnormal deal access attempts.
+Perform a review to identify and secure similar debug or monitoring endpoints.
 
 References
 
-OWASP Top 10 – A01: Broken Access Control
-https://owasp.org/Top10/A01_2021-Broken_Access_Control/
+OWASP Top 10 – A02: Cryptographic Failures (Information Exposure context)
+https://owasp.org/Top10/A02_2021-Cryptographic_Failures/
 
-OWASP Web Security Testing Guide – IDOR Testing
+OWASP Top 10 – A05: Security Misconfiguration
+https://owasp.org/Top10/A05_2021-Security_Misconfiguration/
+
+OWASP Web Security Testing Guide – Information Leakage
 https://owasp.org/www-project-web-security-testing-guide/
 
-CWE-639: Authorization Bypass Through User-Controlled Key
-https://cwe.mitre.org/data/definitions/639.html
+CWE-200: Exposure of Sensitive Information to an Unauthorized Actor
+https://cwe.mitre.org/data/definitions/200.html
 
-CWE-284: Improper Access Control
-https://cwe.mitre.org/data/definitions/284.html
+CWE-215: Information Exposure Through Debug Information
+https://cwe.mitre.org/data/definitions/215.html
+
+If you want, I can additionally:
+
+Assign CVSS v3.1 scoring
+
+Normalize severity for QA vs Production
+
+Provide a one-line mitigation
+
+Correlate this with security misconfiguration findings
+
+Just let me know.
