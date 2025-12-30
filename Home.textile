@@ -1,91 +1,16 @@
-Unrestricted File Upload Due to Missing Server-Side File Type Validation
-
-Description
-
-It was observed that the application provides an Add Content functionality that allows users to upload documents such as PDF and XML files. While the UI restricts uploads to specific file types, server-side validation is not properly enforced.
-
-During testing, a legitimate PDF file upload request was intercepted using an intercepting proxy. The file extension was modified from .pdf to .exe, and the Content-Type header was changed from application/pdf to application/x-msdownload. Despite these manipulations, the application successfully accepted and stored the file without any validation errors.
-
-Although the uploaded file could not be downloaded or executed through the application, the system’s acceptance of a disguised executable file indicates inadequate server-side file validation and presents a security risk.
-
-This constitutes an Unrestricted File Upload and Security Misconfiguration vulnerability.
-
-Impact
-
-Upload of unauthorized and potentially malicious file types (e.g., executables).
-
-Risk of future exploitation if file handling logic changes or files become accessible.
-
-Potential storage of malware within the application infrastructure.
-
-Violation of secure coding and content handling best practices.
-
-Increased attack surface for chained attacks (e.g., RCE if file execution paths are later exposed).
-
-Risk
-
-High
-
-While the file is not currently downloadable or executable, the absence of proper validation represents a latent high-risk condition. If combined with other weaknesses, this could lead to serious compromise.
-
-Proof of Concept (PoC) Steps
-
-Log in to the application with a user who has access to the Add Content functionality.
-
-Navigate to the Add Content or file upload section.
-
-Select a valid PDF file and initiate the upload.
-
-Intercept the upload request using an intercepting proxy (e.g., Burp Suite).
-
-Modify the file metadata in the intercepted request:
-
-Change the file extension from .pdf to .exe
-
-Change the Content-Type header from:
-
-application/pdf
-
-
-to:
-
-application/x-msdownload
-
-
-Forward the modified request to the server.
-
-Observe that the application accepts the file upload without validation errors.
-
-Verify that the file is stored successfully, even though it cannot be downloaded or executed via the application.
-
-Mitigation
-
-It is recommended to implement strict server-side validation for all uploaded files.
-
-Specifically:
-
-Validate file types based on server-side allowlists, not client-side controls.
-
-Verify file content using magic bytes / MIME inspection, not only file extensions.
-
-Reject executable and unsupported file formats explicitly.
-
-Enforce maximum file size limits.
-
-Store uploaded files outside the web root.
-
-Rename uploaded files using generated identifiers.
-
-Perform malware scanning on uploaded content.
-
-Log and monitor suspicious upload attempts.
-
-References
-
-OWASP Top 10 – A05: Security Misconfiguration
-https://owasp.org/Top10/A05_2021-Security_Misconfiguration/
-
-OWASP Top 10 – A03: Injection (File Upload Abuse)
-https://owasp.org/Top10/A03_2021-Injection/
-
-OWASP File Upload Cheat Sheet
+Enforce strict server-side role validation for all privileged actions and never trust client-side role data. 
+Implement backend enforcement of environment-based deal ownership and reject all modification requests for ET-originated deals in the MS environment.
+Restrict the email “From” address to server-defined, whitelisted identities and ignore any client-supplied sender values.
+Validate user authorization for each requested deal ID on the server before returning any deal data.
+Disable diagnostic endpoints in non-development environments or restrict access using strong authentication and network controls.
+Enforce strict server-side validation for all financial fields and reject any invalid or negative pricing values.
+Apply rate limiting and throttling controls on email-sending functionality based on user, recipient, and time window.
+Implement centralized server-side input validation with strict allowlists and canonicalization.
+Sanitize CSV output by neutralizing formula characters and encoding user-supplied data before export.
+Enforce HTTPS (TLS 1.2 or higher) for all authentication traffic and prevent transmission of credentials over insecure channels.
+Validate uploaded files using server-side allowlists, MIME inspection, and content verification before storage.
+Configure standard HTTP security headers such as CSP, HSTS, X-Frame-Options, and X-Content-Type-Options.
+Disable weak SSL/TLS protocols and ciphers and enforce modern TLS configurations.
+Redirect all HTTP traffic to HTTPS and enforce secure transport across the application.
+Remove debug stack traces from production code and implement secure error handling and logging mechanisms.
+Restrict CORS policies to trusted origins only and avoid wildcard configurations.
