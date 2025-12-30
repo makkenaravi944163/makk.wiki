@@ -1,16 +1,31 @@
-Enforce strict server-side role validation for all privileged actions and never trust client-side role data. 
-Implement backend enforcement of environment-based deal ownership and reject all modification requests for ET-originated deals in the MS environment.
-Restrict the email “From” address to server-defined, whitelisted identities and ignore any client-supplied sender values.
-Validate user authorization for each requested deal ID on the server before returning any deal data.
-Disable diagnostic endpoints in non-development environments or restrict access using strong authentication and network controls.
-Enforce strict server-side validation for all financial fields and reject any invalid or negative pricing values.
-Apply rate limiting and throttling controls on email-sending functionality based on user, recipient, and time window.
-Implement centralized server-side input validation with strict allowlists and canonicalization.
-Sanitize CSV output by neutralizing formula characters and encoding user-supplied data before export.
-Enforce HTTPS (TLS 1.2 or higher) for all authentication traffic and prevent transmission of credentials over insecure channels.
-Validate uploaded files using server-side allowlists, MIME inspection, and content verification before storage.
-Configure standard HTTP security headers such as CSP, HSTS, X-Frame-Options, and X-Content-Type-Options.
-Disable weak SSL/TLS protocols and ciphers and enforce modern TLS configurations.
-Redirect all HTTP traffic to HTTPS and enforce secure transport across the application.
-Remove debug stack traces from production code and implement secure error handling and logging mechanisms.
-Restrict CORS policies to trusted origins only and avoid wildcard configurations.
+Privilege Escalation via Client-Side Role Manipulation
+
+Unauthorized Modification of ET-Originated Deals in MS Environment via Request Interception
+
+Email Spoofing Through Unvalidated “From” Field
+
+Insecure Direct Object Reference (IDOR) Allowing Unauthorized Access to Restricted Deal Details
+
+Information Disclosure via Exposed Diagnostic / Environment Endpoint
+
+Business Logic Validation Bypass Allowing Negative Offer Price via Request Manipulation
+
+Email Flooding Due to Lack of Rate Limiting on Communication Functionality
+
+Weak Input Validation
+
+CSV Injection
+
+Transmission of User Credentials in Clear Text
+
+Unrestricted File Upload Due to Missing Server-Side File Type Validation
+
+Missing Security Headers
+
+Multiple SSL Vulnerabilities
+
+Insecure Transport
+
+Use of PrintStackTrace()
+
+CORS Misconfiguration
