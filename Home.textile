@@ -1,63 +1,21 @@
-Privilege Escalation via Client-Side Role Manipulation
-It was observed that a low-privileged user can manipulate role information in client-side responses to gain admin-level access. This allows unauthorized users to perform privileged operations such as editing deal details.
-OWASP 2021: A01 – Broken Access Control
+Log in as Admin.
 
-Unauthorized Modification of ET-Originated Deals in MS Environment via Request Interception
-It was observed that deals created in the ET environment can be modified from the MS environment by intercepting and altering requests. Environment-based business rules are not enforced on the server side.
-OWASP 2021: A01 – Broken Access Control
+Open Participant Monitor → Select a participant → Click “New Communication”.
 
-Email Spoofing Through Unvalidated “From” Field
-It was observed that the application allows manipulation of the email “From” field in communication requests. This enables impersonation of other users or trusted identities.
-OWASP 2021: A01 – Broken Access Control
+Before clicking send, start Burp Proxy/ZAP.
 
-Insecure Direct Object Reference (IDOR) Allowing Unauthorized Access to Restricted Deal Details
-It was observed that users can access unauthorized deal details by modifying deal IDs in requests. Object-level authorization checks are missing on the server side.
-OWASP 2021: A01 – Broken Access Control
+Submit the email normally; the request is captured.
 
-Information Disclosure via Exposed Diagnostic / Environment Endpoint
-It was observed that a diagnostic endpoint exposes sensitive system and environment details without authentication. This information can be used for reconnaissance and targeted attacks.
-OWASP 2021: A05 – Security Misconfiguration
+In the captured POST request, locate the field:
 
-Business Logic Validation Bypass Allowing Negative Offer Price via Request Manipulation
-It was observed that client-side validation prevents negative offer prices, but server-side validation is missing. Attackers can bypass this by modifying intercepted requests.
-OWASP 2021: A04 – Insecure Design
+"fromEmail": "admin@example.com"
 
-Email Flooding Due to Lack of Rate Limiting on Communication Functionality
-It was observed that the application allows unlimited email sending without rate limiting. This can be abused to flood recipients or cause email service disruption.
-OWASP 2021: A04 – Insecure Design
 
-Weak Input Validation
-It was observed that user input is not consistently validated on the server side. This may allow malformed or malicious data to be processed by the application.
-OWASP 2021: A04 – Insecure Design
+Modify it to any arbitrary email:
 
-CSV Injection
-It was observed that user-controlled input is included in CSV exports without sanitization. This can lead to formula execution when files are opened in spreadsheet applications.
-OWASP 2021: A03 – Injection
+"fromEmail": "ceo@morganstanley.com"
 
-Transmission of User Credentials in Clear Text
-It was observed that authentication credentials are transmitted in readable clear text during login requests. This exposes sensitive information to interception.
-OWASP 2021: A02 – Cryptographic Failures
 
-Unrestricted File Upload Due to Missing Server-Side File Type Validation
-It was observed that file uploads are not properly validated on the server side. Malicious or unauthorized file types can be uploaded by manipulating request data.
-OWASP 2021: A05 – Security Misconfiguration
+Forward the modified request to the server.
 
-Missing Security Headers
-It was observed that essential HTTP security headers are not configured in server responses. This increases exposure to common web-based attacks.
-OWASP 2021: A05 – Security Misconfiguration
-
-Multiple SSL Vulnerabilities
-It was observed that weak SSL/TLS protocols or cipher suites are enabled. This may allow attackers to exploit cryptographic weaknesses.
-OWASP 2021: A02 – Cryptographic Failures
-
-Insecure Transport
-It was observed that parts of the application are accessible over insecure transport mechanisms. Sensitive data may be exposed during transmission.
-OWASP 2021: A02 – Cryptographic Failures
-
-Use of PrintStackTrace()
-It was observed that stack traces are exposed or logged insecurely in production. This may leak internal application details to attackers.
-OWASP 2021: A05 – Security Misconfiguration
-
-CORS Misconfiguration
-It was observed that CORS policies are overly permissive or incorrectly configured. This may allow unauthorized cross-origin access to application resources.
-OWASP 2021: A05 – Security Misconfiguration
+The participant receives an email showing the spoofed “From” address.
