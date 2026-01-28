@@ -1,1 +1,7 @@
-Thank you for the follow-up. I will share the PoC and the required screenshots for demo testing using common tools on the moderate findings within this week.
+Hello Team,
+
+We are requesting this entitlement as part of Security Team activities. The application is required for security testing purposes, specifically to test APIs and other application calls through interception for vulnerability assessment and validation.
+
+This is not a one-time activity. It will be used on an ongoing basis during VAPT, security verification, and troubleshooting exercises. Elevated privileges are necessary to properly install and run the required testing tools and to enable full interception and analysis of application traffic.
+
+Please let us know if any additional details are required from our side.
