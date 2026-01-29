@@ -1,2 +1,1 @@
-Core Banking systems, Finestra GPP internal processing, and CHIPS clearing house backend systems are out of scope.
-Any UI, API, business logic validation, financial transaction correctness, and production environment testing are also out of scope.
+Tester requires SSH and Kerberos access to ivapp1444372.devin1.ms.com, membership in chips_proid_qa
