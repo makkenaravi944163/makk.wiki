@@ -1,1 +1,3 @@
 “Please create one additional ProdID, as messages generated for this ProdID cannot be accessed or tested using the shared ProdID.”
+
+Testing is in progress for the Directed Share Programs (EON 10141) application. The testing activities are being carried out by Name 1 and Name 2. Today, we covered the following areas:
