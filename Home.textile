@@ -1,1 +1,1 @@
-Tester requires SSH and Kerberos access to ivapp1444372.devin1.ms.com, membership in chips_proid_qa
+“Please create one additional ProdID, as messages generated for this ProdID cannot be accessed or tested using the shared ProdID.”
