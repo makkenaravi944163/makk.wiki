@@ -1,13 +1,2 @@
-After modifying (tampering with) the message payload and re-injecting it into the MQ queue, we do not observe any corresponding logs indicating receipt or rejection of the tampered message.
-Could you please confirm where validation failures or rejected messages are logged for the CHIPS Passthrough Component, and whether additional logging needs to be enabled to capture such events?
-
-2️⃣ Message delivery status and response visibility
-
-When messages are sent from the CHIPS Passthrough Component toward the Clearing House, the command execution returns a status indicator such as [1].
-Could you please clarify whether this status represents a successful or failed message processing, and additionally confirm where we can verify the downstream processing outcome, such as:
-
-application logs,
-
-MQ response/acknowledgement queues, or
-
-any system-generated status or response messages?
+When a message is sent from the CHIPS Passthrough Component toward the Clearing House, we receive a status like [1] from the command execution.
+Could you please clarify how to determine whether the message processing was successful or failed, and where the processed response or final status can be viewed on the server
