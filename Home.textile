@@ -1,1 +1,2 @@
-export PATH=$PATH:/ms/dist/mq/PROJ/did/incr/sbin
+export MQ_MANAGER=NYQ15
+export MQ_NAME=PAYMENTAPP.CHIPS.FINASTRA.OUTBOUND.REC
