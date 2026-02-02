@@ -1,6 +1,2 @@
-mq_dumpq \
--qmgr $MQ_MANAGER \
--qname $MQ_NAME \
--count 1 \
--outfile /var/tmp/${MQ_NAME}_pen_test.txt \
---destroy
+cp /var/tmp/PAYMENTAPP.CHIPS.FINASTRA.OUTBOUND.REC_pen_test.txt \
+/var/tmp/original_backup.xml
