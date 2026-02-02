@@ -1,3 +1,5 @@
-“Please create one additional ProdID, as messages generated for this ProdID cannot be accessed or tested using the shared ProdID.”
+kinit
+su - paychipsqa
 
-Testing is in progress for the Directed Share Programs (EON 10141) application. The testing activities are being carried out by Name 1 and Name 2. Today, we covered the following areas:
+export MQ_MANAGER=NYQ15
+export MQ_NAME=PAYMENTAPP.CHIPS.FINASTRA.OUTBOUND.REC
