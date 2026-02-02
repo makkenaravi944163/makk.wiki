@@ -1,2 +1,1 @@
-cp /var/tmp/PAYMENTAPP.CHIPS.FINASTRA.OUTBOUND.REC_pen_test.txt \
-/var/tmp/original_backup.xml
+mq_restoreq -qmgr $MQ_MANAGER -qname $MQ_NAME -infile /var/tmp/PAYMENTAPP.CHIPS.FINASTRA.OUTBOUND.REC_pen_test.txt
