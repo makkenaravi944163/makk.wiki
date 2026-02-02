@@ -1,1 +1,1 @@
-/ms/dist/mq/PROJ/did/incr/sbin/dspmq
+export PATH=$PATH:/ms/dist/mq/PROJ/did/incr/sbin
