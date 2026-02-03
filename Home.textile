@@ -1,2 +1,1 @@
-When a message is sent from the CHIPS Passthrough Component toward the Clearing House, we receive a status like [1] from the command execution.
-Could you please clarify how to determine whether the message processing was successful or failed, and where the processed response or final status can be viewed on the server
+mq_dumpq -qmgr $MQ_MANAGER -qname SYSTEM.ADMIN.Q -count 1 -outfile /tmp/test
