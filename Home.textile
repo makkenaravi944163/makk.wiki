@@ -1,1 +1,1 @@
-mq_dumpq -qmgr $MQ_MANAGER -qname SYSTEM.ADMIN.Q -count 1 -outfile /tmp/test
+ls /ms/dist/mq/PROJ/did/incr/sbin
