@@ -1,3 +1,1 @@
-Currently, we are only able to see Sandbox, Analysis, and Fund Reporting functionalities in the application. We are not able to access other important modules such as Preallocation, Mandate Matrix, Post Trade Compliance, Corporate Action, and Allocation.
-
-Could you please guide us on how to get access to these functionalities? Also, please let us know if we need to join any specific group or role to enable these features.
+The application is a portfolio management and analytics platform used to evaluate, analyze, and manage investment funds across multiple portfolios. It provides modules such as Sandbox, Analysis, and Fund Reporting to support data-driven investment decisions. The system integrates data from multiple external and internal sources to generate financial insights, performance metrics, and reports.
