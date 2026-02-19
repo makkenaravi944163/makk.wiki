@@ -1,1 +1,3 @@
-.
+Currently, we are only able to see Sandbox, Analysis, and Fund Reporting functionalities in the application. We are not able to access other important modules such as Preallocation, Mandate Matrix, Post Trade Compliance, Corporate Action, and Allocation.
+
+Could you please guide us on how to get access to these functionalities? Also, please let us know if we need to join any specific group or role to enable these features.
