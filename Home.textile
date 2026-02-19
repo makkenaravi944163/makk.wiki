@@ -1,1 +1,1 @@
-All modules other than Sandbox, Analysis, and Fund Reporting are considered out of scope, including Preallocation, Mandate Matrix, Post Trade Compliance, Corporate Action, and Allocation.
+Additionally, could you please share the source code repository link for this application?
