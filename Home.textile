@@ -1,1 +1,1 @@
-<button onclick="window.location.href='https://www.google.com'">Click Me<button>
+button onclick="window.location.href='https://www.google.com'">Click Me<button>
