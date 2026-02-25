@@ -1,1 +1,1 @@
-button onclick="window.location.href='https://www.google.com'">Click Me<button>
+As discussed earlier, we kindly request your guidance on the procedure for obtaining access to the specified modules and the corresponding source code details.
