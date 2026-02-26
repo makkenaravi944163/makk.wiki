@@ -1,1 +1,5 @@
-As discussed earlier, we kindly request your guidance on the procedure for obtaining access to the specified modules and the corresponding source code details.
+// Override the trialAlert function to always return false
+aip_clientlink_docs.wlima.view.LiMAResource.trialAlert = function() { 
+    console.log("Bypassed trialAlert");
+    return false; 
+};
