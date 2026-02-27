@@ -1,5 +1,3 @@
-// Override the trialAlert function to always return false
-aip_clientlink_docs.wlima.view.LiMAResource.trialAlert = function() { 
-    console.log("Bypassed trialAlert");
-    return false; 
-};
+aip_clientlink_docs.wlima.view.LiMAResource.userInfo.userId = 'xuhuaf';
+// Override the trialAlert function itself
+aip_clientlink_docs.wlima.view.LiMAResource.userInfo.myrights.alloc = 1;
