@@ -1,14 +1,28 @@
-Use parameterized queries and avoid dynamic SQL concatenation.
-Store secrets securely and restrict access to configuration files.
-Disable directory browsing on the web server.
-Sanitize CSV outputs and prefix dangerous characters.
-Fix SSL/TLS configuration by disabling weak protocols and ciphers.
-Allow only whitelisted file types with strict server-side validation.
-Encode output and sanitize user inputs to prevent HTML injection.
-Implement rate limiting and request throttling on sensitive endpoints.
-Enforce HTTPS with secure transport configurations.
-Validate all user inputs using centralized server-side validation.
-Add missing security headers like CSP, HSTS, X-Frame-Options, etc.
-Enforce server-side validation for all business logic rules.
-Disable detailed error messages and use generic error handling.
-Restrict CORS policy to trusted origins only.
+SQL Injection
+User input is directly incorporated into database queries without proper sanitization. This allows attackers to manipulate queries and access or modify sensitive data.
+Sensitive Information Exposure
+Configuration files expose internal details such as credentials and server information. This can help attackers gain unauthorized access to backend systems.
+Directory Listing Enabled
+The application allows browsing of internal directories and files. This reveals sensitive files and application structure to authenticated users.
+CSV Injection
+User-controlled input is included in CSV files without sanitization. This can lead to formula execution when the file is opened in spreadsheet applications.
+Multiple SSL Vulnerabilities
+Weak SSL/TLS configurations are present in the application. This may allow attackers to intercept or downgrade secure communications.
+Unrestricted File Upload
+The application accepts potentially dangerous file types without proper validation. This can be abused to upload malicious content into the system.
+HTML Injection
+User input is rendered as HTML without proper encoding. This allows attackers to manipulate the user interface or inject malicious elements.
+Lack of Rate Limiting
+The application does not restrict the number of requests a user can send. This enables abuse such as automated attacks or resource exhaustion.
+Insecure Transport
+Sensitive data may be transmitted without enforcing secure communication protocols. This increases the risk of data interception.
+Weak Input Validation
+User inputs are not properly validated on the server side. This can lead to multiple injection and data integrity issues.
+Missing Security Headers
+Essential security headers are not implemented in HTTP responses. This weakens browser-level protections against common attacks.
+Improper Server-Side Validation
+Business logic validations are enforced only on the client side. Attackers can bypass these controls by modifying requests.
+Detailed Error Message Disclosure
+Application errors reveal internal system details such as stack traces and file paths. This information can assist attackers in crafting targeted attacks.
+CORS Misconfiguration
+The application allows requests from any origin without restriction. This can enable unauthorized cross-origin access to application resources.
