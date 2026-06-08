@@ -1,13 +1,1 @@
-Thank you for raising this point.
-
-While the issue category is the same (Insecure Transport / Cleartext Communication), the severity rating is based on the specific context, data sensitivity, exploitability, and business impact of the affected application.
-
-In the current assessment, the exposed endpoint and configuration do not process sensitive customer data, authentication credentials, or high-impact business transactions. The issue is limited to the use of HTTP for an internal service reference, resulting in a lower confidentiality and integrity impact. Therefore, it was classified as Low Severity.
-
-For the Batman assessment, the same vulnerability type may have been rated Moderate because it involved more sensitive data flows, externally accessible communication channels, authentication-related traffic, or a higher potential business impact.
-
-As severity ratings are determined based on risk context rather than vulnerability name alone, the same issue type can receive different ratings across applications.
-
-Short version:
-
-The rating is based on the risk context of the application, not solely on the vulnerability category. Although both findings are classified as Insecure Transport, the current application has lower exposure and business impact, therefore it is rated as Low. The Batman assessment involved a different risk profile, which justified a Moderate rating.
+The Batman finding was rated Moderate because insecure HTTP communication was confirmed in live traffic, whereas for FC3 the issue was identified only in source code/configuration review with no observed runtime HTTP traffic, resulting in a Low severity rating.
