@@ -1,1 +1,1 @@
-The Batman finding was rated Moderate because insecure HTTP communication was confirmed in live traffic, whereas for FC3 the issue was identified only in source code/configuration review with no observed runtime HTTP traffic, resulting in a Low severity rating.
+Yes, sensitive data is also a key factor in the severity assessment. If sensitive information (e.g., credentials, PII, financial data, or business-critical data) is transmitted over HTTP, the impact and severity would typically be higher than a case where no sensitive data exposure has been observed.
