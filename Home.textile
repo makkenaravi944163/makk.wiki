@@ -1,18 +1,13 @@
-Subject: Request for Analyst Role Access in FILM QA Environment for Research Authoring Penetration Testing
+Thank you for raising this point.
 
-Hi FILM Squad Team,
-I hope you are doing well.
-I am currently working on the Research Authoring Penetration Testing engagement and require access to the Analyst role in the FILM QA environment to perform the assigned security testing activities.
-While accessing the application, I am receiving the error message:
-"You are not authorized to perform this operation."
-Could you please grant the necessary Analyst role permissions or advise on the required access request process?
-Details:
+While the issue category is the same (Insecure Transport / Cleartext Communication), the severity rating is based on the specific context, data sensitivity, exploitability, and business impact of the affected application.
 
-Application: FILM (QA Environment)
-Activity: Research Authoring Penetration Testing
-Required Role: Analyst
-Purpose: Execute authorized security testing and validation activities
+In the current assessment, the exposed endpoint and configuration do not process sensitive customer data, authentication credentials, or high-impact business transactions. The issue is limited to the use of HTTP for an internal service reference, resulting in a lower confidentiality and integrity impact. Therefore, it was classified as Low Severity.
 
-Please let me know if any additional information is required from my side.
+For the Batman assessment, the same vulnerability type may have been rated Moderate because it involved more sensitive data flows, externally accessible communication channels, authentication-related traffic, or a higher potential business impact.
 
-Thank you for your assistance.
+As severity ratings are determined based on risk context rather than vulnerability name alone, the same issue type can receive different ratings across applications.
+
+Short version:
+
+The rating is based on the risk context of the application, not solely on the vulnerability category. Although both findings are classified as Insecure Transport, the current application has lower exposure and business impact, therefore it is rated as Low. The Batman assessment involved a different risk profile, which justified a Moderate rating.
