@@ -1,19 +1,9 @@
+Additional SSH Checks You Should Perform
+
 Run:
 
-nmap -Pn -sV -p 111 vi20db1855.sybvi.ms.com
+nmap --script ssh2-enum-algos -p 22 vi20db1855.sybvi.ms.com
 
-or
+and
 
-nmap -Pn -sV -p 111 10.84.112.19
-
-If port 111 is open, you should see something like:
-
-111/tcp open  rpcbind
-
-Then try:
-
-nmap -Pn -sV --script rpcinfo -p 111 vi20db1855.sybvi.ms.com
-
-or
-
-rpcinfo -p vi20db1855.sybvi.ms.com
+nmap --script ssh-auth-methods -p 22 vi20db1855.sybvi.ms.com
