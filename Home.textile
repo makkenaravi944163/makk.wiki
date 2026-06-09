@@ -1,25 +1,40 @@
-	Review of Database Authentication Mechanisms (Kerberos Authentication)	WSTG-ATHN	Tested
-2	Verification of Password Policy Configuration	WSTG-ATHN-07	Tested
-3	Verification of Account Lockout Controls	WSTG-ATHN-03	Tested
-4	Review of Password Expiration Configuration	WSTG-ATHN	Tested
-5	Database User and Role Enumeration Assessment	WSTG-ATHZ	Tested
-6	Security Metadata Exposure Assessment (sysusers, sysprotects)	WSTG-CONF	Tested
-7	Stored Procedure Source Code Disclosure Assessment (sp_helptext)	WSTG-CONF	Tested
-8	Remote Server Configuration Disclosure Assessment (sp_helpserver)	WSTG-CONF	Tested
-9	Database Auditing Configuration Review	WSTG-CONF	Tested
-10	Review of Sensitive Data Storage Controls	WSTG-CRYP	Tested
-11	Verification of Encryption for Sensitive Data at Rest	WSTG-CRYP-01	Tested
-12	National Identifier / Passport Number Exposure Assessment	WSTG-CRYP-01	Tested
-13	Database Privilege and Permission Review	WSTG-ATHZ-03	Tested
-14	Least Privilege Verification for Database Accounts	WSTG-ATHZ-03	Tested
-15	Enumeration of Highly Restricted Data Access Rights	WSTG-ATHZ	Tested
-16	Network Service Exposure Assessment (RPC/NFS)	WSTG-CONF-06	Tested
-17	SSH Cryptographic Configuration Review	WSTG-CRYP-04	Tested
-18	Review of Legacy SSH Algorithms (SHA-1)	WSTG-CRYP-04	Tested
-19	Review of Database Security Configuration Parameters	WSTG-CONF	Tested
-20	Review of System Catalog and Metadata Access Controls	WSTG-CONF
-21	Cross-Database Access Control Verification	WSTG-ATHZ-03	Tested
-22	Unauthorized Cross-Database Object Access Assessment	WSTG-ATHZ	Tested
-23	Cross-Database Metadata Enumeration Assessment	WSTG-CONF	Tested
-24	Cross-Database Sensitive Data Exposure Review	WSTG-CRYP	Tested
-25	Database Boundary Segregation Validation
+Title: Secure Socket Layer (SSL) Encryption is Disabled
+
+Severity: Informational / Low
+
+CVSS v3.1: 3.7 (Low)
+
+OWASP Category: A02:2021 – Cryptographic Failures
+
+Category: Insecure Configuration
+
+Description
+
+It was observed that SSL/TLS encryption was not enabled for database connections. Review of the database client configuration showed the "SSL Encryption" parameter set to "No", indicating that communications between the database client and server may occur without transport-layer encryption.
+
+In environments where sensitive information is exchanged, unencrypted database traffic may be susceptible to interception, monitoring, or disclosure by attackers with network access. While no evidence of active exploitation was identified during testing, the absence of encrypted communication channels increases the risk of information exposure.
+
+Impact
+Potential exposure of database traffic.
+Risk of interception of sensitive information.
+Increased likelihood of information disclosure during network compromise.
+Non-compliance with security best practices.
+Mitigation
+
+It is recommended to implement SSL/TLS encryption for all database client-to-server communications and enforce encrypted connections through server-side configuration. Only strong protocols and approved cipher suites should be permitted.
+
+PoC Steps
+Connect to the Sybase ASE instance using DBArtisan.
+Open connection properties.
+Review the SSL configuration settings.
+Observe that SSL Encryption = No.
+Confirm that database communications are not configured to use SSL/TLS.
+Evidence Caption
+
+Figure X: Database connection properties showing SSL Encryption disabled for the Sybase ASE database connection.
+
+Reference
+OWASP Cryptographic Failures
+SAP ASE Security Administration Guide
+
+For a database security assessment, I would classify this as Informational unless sensitive traffic is confirmed to traverse untrusted networks, in which case Low is reasonable.
