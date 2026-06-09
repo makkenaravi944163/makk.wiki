@@ -1,9 +1,25 @@
-It is recommended to implement database auditing and enable logging of security-relevant events to ensure effective monitoring and forensic analysis.
-It is recommended to implement least-privilege access controls and restrict access to system catalog tables and security-related metadata.
-It is recommended to implement network segmentation and restrict access to RPC and NFS services to authorized hosts only.
-It is recommended to implement encryption, masking, or tokenization mechanisms to protect sensitive identification numbers at rest.
-It is recommended to implement a password expiration policy that enforces periodic credential rotation for database accounts.
-It is recommended to implement access restrictions on administrative procedures and metadata that expose remote server configuration details.
-It is recommended to implement modern cryptographic algorithms and disable all SSH key exchange and signature algorithms that rely on SHA-1.
-It is recommended to implement access controls that restrict stored procedure source code visibility to authorized administrators and developers only.
-It is recommended to implement a stricter account lockout policy by reducing the maximum failed login threshold and enforcing temporary account lockouts.
+	Review of Database Authentication Mechanisms (Kerberos Authentication)	WSTG-ATHN	Tested
+2	Verification of Password Policy Configuration	WSTG-ATHN-07	Tested
+3	Verification of Account Lockout Controls	WSTG-ATHN-03	Tested
+4	Review of Password Expiration Configuration	WSTG-ATHN	Tested
+5	Database User and Role Enumeration Assessment	WSTG-ATHZ	Tested
+6	Security Metadata Exposure Assessment (sysusers, sysprotects)	WSTG-CONF	Tested
+7	Stored Procedure Source Code Disclosure Assessment (sp_helptext)	WSTG-CONF	Tested
+8	Remote Server Configuration Disclosure Assessment (sp_helpserver)	WSTG-CONF	Tested
+9	Database Auditing Configuration Review	WSTG-CONF	Tested
+10	Review of Sensitive Data Storage Controls	WSTG-CRYP	Tested
+11	Verification of Encryption for Sensitive Data at Rest	WSTG-CRYP-01	Tested
+12	National Identifier / Passport Number Exposure Assessment	WSTG-CRYP-01	Tested
+13	Database Privilege and Permission Review	WSTG-ATHZ-03	Tested
+14	Least Privilege Verification for Database Accounts	WSTG-ATHZ-03	Tested
+15	Enumeration of Highly Restricted Data Access Rights	WSTG-ATHZ	Tested
+16	Network Service Exposure Assessment (RPC/NFS)	WSTG-CONF-06	Tested
+17	SSH Cryptographic Configuration Review	WSTG-CRYP-04	Tested
+18	Review of Legacy SSH Algorithms (SHA-1)	WSTG-CRYP-04	Tested
+19	Review of Database Security Configuration Parameters	WSTG-CONF	Tested
+20	Review of System Catalog and Metadata Access Controls	WSTG-CONF
+21	Cross-Database Access Control Verification	WSTG-ATHZ-03	Tested
+22	Unauthorized Cross-Database Object Access Assessment	WSTG-ATHZ	Tested
+23	Cross-Database Metadata Enumeration Assessment	WSTG-CONF	Tested
+24	Cross-Database Sensitive Data Exposure Review	WSTG-CRYP	Tested
+25	Database Boundary Segregation Validation
