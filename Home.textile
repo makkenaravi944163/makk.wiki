@@ -1,1 +1,9 @@
-revealing configured remote server information, network names, RPC server settings, and security-related configuration details.
+It is recommended to implement database auditing and enable logging of security-relevant events to ensure effective monitoring and forensic analysis.
+It is recommended to implement least-privilege access controls and restrict access to system catalog tables and security-related metadata.
+It is recommended to implement network segmentation and restrict access to RPC and NFS services to authorized hosts only.
+It is recommended to implement encryption, masking, or tokenization mechanisms to protect sensitive identification numbers at rest.
+It is recommended to implement a password expiration policy that enforces periodic credential rotation for database accounts.
+It is recommended to implement access restrictions on administrative procedures and metadata that expose remote server configuration details.
+It is recommended to implement modern cryptographic algorithms and disable all SSH key exchange and signature algorithms that rely on SHA-1.
+It is recommended to implement access controls that restrict stored procedure source code visibility to authorized administrators and developers only.
+It is recommended to implement a stricter account lockout policy by reducing the maximum failed login threshold and enforcing temporary account lockouts.
