@@ -1,9 +1,1 @@
-Hi Team,
-
-Could you please change my role from ASG to Analyst and provide me with the necessary permissions to manage role assignments?
-
-Currently, I am unable to modify a user's role after updating it from the existing role to another role. Access to role management is required for my activities related to the Research Authoring penetration testing engagement.
-
-Please let me know if any additional approvals or information are required.
-
-Thank you for your support.
+All AI-related components, features, integrations, machine learning models, LLMs, AI APIs, and AI-driven functionalities are explicitly out of scope for this security assessment.
