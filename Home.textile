@@ -4,6 +4,6 @@ Thank you for the clarification.
  
 The finding was initially raised based on the exposed jQuery v1.12.4 version and the associated public CVEs affecting the jQuery 1.12.4 codebase. Following further validation of Adobe's maintained jQuery v1.12.4-aem implementation, we understand that the referenced CVEs have been addressed through backported security fixes.
  
-JQuery Software not Updated to Version 3.6.2 | Adobe Experience Manager as a Cloud Service
+https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-21173
  
 Based on this assessment, we will and mark the finding as not applicable and  update the report accordingly.
