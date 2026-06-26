@@ -1,9 +1,23 @@
-Hi Team,
- 
-Thank you for the clarification.
- 
-The finding was initially raised based on the exposed jQuery v1.12.4 version and the associated public CVEs affecting the jQuery 1.12.4 codebase. Following further validation of Adobe's maintained jQuery v1.12.4-aem implementation, we understand that the referenced CVEs have been addressed through backported security fixes.
- 
-https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-21173
- 
-Based on this assessment, we will and mark the finding as not applicable and  update the report accordingly.
+Since your setup works, here are useful NSE commands you can run
+General HTTP information
+nmap -Pn -sV -p 6165 --script=http-title,http-headers,http-methods,http-server-header iapp192625.heathrow.ms.com
+Security headers
+nmap -Pn -sV -p 6165 --script=http-security-headers,http-cookie-flags iapp192625.heathrow.ms.com
+SSL (if HTTPS is used)
+nmap -Pn -sV -p 443,6165 --script=ssl-cert,ssl-enum-ciphers iapp192625.heathrow.ms.com
+Common HTTP enumeration
+nmap -Pn -sV -p 6165 --script=http-enum,http-robots.txt,http-auth-finder,http-vhosts iapp192625.heathrow.ms.com
+Check for common web vulnerabilities
+nmap -Pn -sV -p 6165 --script=http-vuln* iapp192625.heathrow.ms.com
+General vulnerability scan
+nmap -Pn -sV -p 6165 --script=vuln iapp192625.heathrow.ms.com
+WAF detection
+nmap -Pn -sV -p 6165 --script=http-waf-detect,http-waf-fingerprint iapp192625.heathrow.ms.com
+WebDAV
+nmap -Pn -sV -p 6165 --script=http-webdav-scan iapp192625.heathrow.ms.com
+Backup files
+nmap -Pn -sV -p 6165 --script=http-config-backup,http-backup-finder iapp192625.heathrow.ms.com
+Default credentials
+nmap -Pn -sV -p 6165 --script=http-default-accounts iapp192625.heathrow.ms.com
+Full HTTP script sweep (long-running)
+nmap -Pn -sV -p 6165 --script "http-*,vuln" iapp192625.heathrow.ms.com
