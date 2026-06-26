@@ -1,1 +1,2 @@
 nmap -Pn -sV -p22 --script ssh2-enum-algos iapp192625.heathrow.ms.com
+nmap -Pn -sV -p10001,10002 --script ssl-enum-ciphers iapp192625.heathrow.ms.com
