@@ -1,8 +1,1 @@
-To complete the SSL/TLS assessment, I recommend checking these items as well:
-
-nmap --script ssl-cert -p10001,10002 <host>
-nmap --script ssl-heartbleed -p10001,10002 <host>
-nmap --script ssl-dh-params -p10001,10002 <host>
-nmap --script tls-nextprotoneg -p10001,10002 <host>
-
-powershell -ExecutionPolicy Bypass -File .\scan-http.ps1
+nmap -Pn -sV -p22 --script ssh2-enum-algos iapp192625.heathrow.ms.com
