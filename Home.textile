@@ -4,3 +4,5 @@ nmap --script ssl-cert -p10001,10002 <host>
 nmap --script ssl-heartbleed -p10001,10002 <host>
 nmap --script ssl-dh-params -p10001,10002 <host>
 nmap --script tls-nextprotoneg -p10001,10002 <host>
+
+powershell -ExecutionPolicy Bypass -File .\scan-http.ps1
