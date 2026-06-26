@@ -1,23 +1,148 @@
-Since your setup works, here are useful NSE commands you can run
-General HTTP information
-nmap -Pn -sV -p 6165 --script=http-title,http-headers,http-methods,http-server-header iapp192625.heathrow.ms.com
-Security headers
-nmap -Pn -sV -p 6165 --script=http-security-headers,http-cookie-flags iapp192625.heathrow.ms.com
-SSL (if HTTPS is used)
-nmap -Pn -sV -p 443,6165 --script=ssl-cert,ssl-enum-ciphers iapp192625.heathrow.ms.com
-Common HTTP enumeration
-nmap -Pn -sV -p 6165 --script=http-enum,http-robots.txt,http-auth-finder,http-vhosts iapp192625.heathrow.ms.com
-Check for common web vulnerabilities
-nmap -Pn -sV -p 6165 --script=http-vuln* iapp192625.heathrow.ms.com
-General vulnerability scan
-nmap -Pn -sV -p 6165 --script=vuln iapp192625.heathrow.ms.com
-WAF detection
-nmap -Pn -sV -p 6165 --script=http-waf-detect,http-waf-fingerprint iapp192625.heathrow.ms.com
-WebDAV
-nmap -Pn -sV -p 6165 --script=http-webdav-scan iapp192625.heathrow.ms.com
-Backup files
-nmap -Pn -sV -p 6165 --script=http-config-backup,http-backup-finder iapp192625.heathrow.ms.com
-Default credentials
-nmap -Pn -sV -p 6165 --script=http-default-accounts iapp192625.heathrow.ms.com
-Full HTTP script sweep (long-running)
-nmap -Pn -sV -p 6165 --script "http-*,vuln" iapp192625.heathrow.ms.com
+1. SSH Authentication Failed (High)
+
+This is not a vulnerability. It simply means the scanner could not authenticate.
+
+Check manually:
+
+ssh user@iapp192625.heathrow.ms.com
+
+or
+
+ssh -vvv user@iapp192625.heathrow.ms.com
+
+Look for:
+
+Permission denied
+Kerberos required
+Public key only
+GSSAPI authentication
+
+Do not report this as a vulnerability.
+
+2. Risky Port 111 (rpcbind)
+
+Verify:
+
+nmap -Pn -sV -p111 iapp192625.heathrow.ms.com
+
+Then enumerate:
+
+nmap --script rpcinfo -p111 iapp192625.heathrow.ms.com
+
+or
+
+rpcinfo -p iapp192625.heathrow.ms.com
+
+Things to verify:
+
+Is it actually rpcbind?
+Is it publicly accessible?
+Does it expose unnecessary RPC services?
+3. Port 2049 (NFS)
+
+Check:
+
+nmap -Pn -sV -p2049 iapp192625.heathrow.ms.com
+
+List exports:
+
+showmount -e iapp192625.heathrow.ms.com
+
+or
+
+nmap --script nfs-showmount,nfs-ls,nfs-statfs -p2049 iapp192625.heathrow.ms.com
+
+If you can list shares anonymously, that's a finding.
+
+4. Weak SSL Ciphers
+
+Check manually.
+
+Nmap
+nmap --script ssl-enum-ciphers -p443 iapp192625.heathrow.ms.com
+
+or your application's HTTPS port.
+
+Better tool
+testssl.sh https://iapp192625.heathrow.ms.com
+
+Look for:
+
+RC4
+DES
+3DES
+EXPORT
+NULL
+
+If they're actually supported, report them.
+
+5. Weak SSH Algorithms
+
+Use
+
+nmap --script ssh2-enum-algos -p22 iapp192625.heathrow.ms.com
+
+or
+
+ssh-audit iapp192625.heathrow.ms.com
+
+Look for:
+
+diffie-hellman-group1-sha1
+
+or
+
+diffie-hellman-group14-sha1
+
+If present, then the finding is valid.
+
+6. Slowloris
+
+Run
+
+nmap --script http-slowloris-check -p6165 iapp192625.heathrow.ms.com
+
+If it says
+
+LIKELY VULNERABLE
+
+do not immediately report it.
+
+Verify:
+
+Is nginx used?
+Is IIS used?
+Is HAProxy used?
+Is there ReadTimeout configured?
+Does the server close idle connections?
+
+Only report after validation.
+
+Useful Nmap NSE Scripts
+HTTP
+http-title
+http-headers
+http-methods
+http-enum
+http-auth-finder
+http-cookie-flags
+http-security-headers
+http-server-header
+http-robots.txt
+http-vhosts
+SSL
+ssl-cert
+ssl-enum-ciphers
+ssl-heartbleed
+SSH
+ssh2-enum-algos
+ssh-hostkey
+RPC
+rpcinfo
+NFS
+nfs-showmount
+nfs-ls
+nfs-statfs
+SMB
+smb-os-discovery
+smb-enum-shares
