@@ -1,1 +1,1 @@
-Weak SSH Cryptographic Algorithms Supported
+Legacy TLS CBC Cipher Suites Supported
