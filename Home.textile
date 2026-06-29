@@ -1,1 +1,1 @@
-Legacy TLS CBC Cipher Suites Supported
+During the assessment, Passport Numbers and National IDs were retrievable in plaintext by authorized database users. The client has confirmed that encryption at rest is enabled; therefore, the data-at-rest concern has been addressed. As a defense-in-depth measure, the organization may consider implementing field-level encryption, tokenization, or masking for highly sensitive identifiers where operationally feasible.
