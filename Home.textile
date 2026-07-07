@@ -1,1 +1,79 @@
-Thank you for the update. We will revalidate the reported findings in your latest build to verify whether the issues have been fixed. Based on our validation, we will update the status of each finding as Open or Closed and share the results.
+Recommended follow-up tests (if the host is in scope)
+1. Service Version Detection
+nmap -Pn -sV -sC 198.18.5.165
+
+or
+
+nmap -Pn -sV -p22,111,1556,2049,13782 198.18.5.165
+
+This identifies software versions and default scripts.
+
+2. NFS Enumeration (Port 2049)
+
+Check whether exports are available:
+
+showmount -e 198.18.5.165
+
+or
+
+nmap --script=nfs-showmount -p2049 198.18.5.165
+
+Potential findings:
+
+World-readable NFS shares.
+Sensitive directories exported.
+Anonymous access.
+3. RPC Enumeration (Port 111)
+rpcinfo -p 198.18.5.165
+
+or
+
+nmap --script rpcinfo -p111 198.18.5.165
+
+Potential findings:
+
+Unnecessary RPC services.
+Information disclosure.
+4. SSH Review (Port 22)
+
+Check:
+
+nmap -sV --script ssh2-enum-algos -p22 198.18.5.165
+
+You can also check for:
+
+Weak ciphers.
+Weak MAC algorithms.
+Deprecated key exchange methods.
+
+Do not attempt password guessing or brute-force unless it is explicitly authorized.
+
+5. Veritas NetBackup (Ports 1556, 13782)
+
+Run version detection:
+
+nmap -sV -p1556,13782 198.18.5.165
+
+Determine:
+
+Product version.
+Banner information.
+Whether there are known vulnerabilities for that specific version.
+Interesting observation
+
+Your thick client communicates on port 9823, but your scan did not show port 9823 as open.
+
+Possible explanations include:
+
+The service only accepts connections from authorized clients.
+A firewall filters the port from your scan.
+The application connects to a different interface or network path than your Nmap scan reached.
+The service opens dynamically or requires a specific protocol handshake.
+
+If you want to investigate this, try scanning only that port:
+
+nmap -Pn -p9823 -sV 198.18.5.165
+
+or
+
+nmap -Pn -p9823 --reason 198.18.5.165
