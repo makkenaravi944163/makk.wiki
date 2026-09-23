@@ -1,111 +1,70 @@
-between the browser and Bruno, rather than the API itself.
+1. Check Windows proxy configuration
 
-1. First check connectivity from Windows
+Run this in PowerShell:
 
-Open PowerShell and run:
+netsh winhttp show proxy
 
-nslookup mlogin.<your-env>.etrade.com
+Then run:
 
-Then:
+Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings" |
+Select-Object ProxyEnable,ProxyServer,AutoConfigURL
 
-Test-NetConnection mlogin.<your-env>.etrade.com -Port 443
+Send me the output.
 
-Look at:
+2. Also check Chrome's proxy
 
-TcpTestSucceeded : True
-
-If it says False, Bruno is not the primary problem—your non-browser traffic is being blocked/routed differently.
-
-Also run:
-
-curl.exe -vk https://mlogin.<your-env>.etrade.com/login/auth/v1_4
-2. Check whether your browser is using a proxy
-
-This is particularly important in corporate environments.
-
-In Chrome, open:
+In Chrome open:
 
 chrome://settings/system
 
-Check Open your computer's proxy settings.
-
-On Windows:
-
-Settings → Network & Internet → Proxy
+Click Open your computer's proxy settings.
 
 Look for:
 
-Manual proxy
-Automatic proxy setup
-PAC URL
-Corporate proxy
+Use a proxy server
+Automatically detect settings
+Use setup script
+Any PAC URL
 
-If Chrome is using a corporate proxy/PAC but Bruno is connecting directly to:
+If you have something such as:
 
+Proxy server: proxy.company.com:8080
+
+that would explain the behavior.
+
+3. Why this matters for Bruno
+
+Currently the network path looks like:
+
+Chrome
+   ↓
+Corporate Proxy / VPN
+   ↓
+mlogin.sit.etrade.com
+   ↓
 209.152.253.98:443
 
-Bruno can timeout while Chrome works perfectly.
+while Bruno appears to be doing:
 
-3. Configure proxy in Bruno
+Bruno
+   ↓
+Direct connection
+   ↓
+209.152.253.98:443
+   X
+   TIMEOUT
 
-Check Bruno's settings for Proxy/Network configuration and configure the same corporate proxy used by your browser.
+That's why Bruno reports:
 
-If your company proxy is something like:
-
-http://proxy.company.com:8080
-
-configure Bruno to use it.
-
-If authentication is required, make sure Bruno has the appropriate proxy credentials/configuration.
-
-4. Check VPN
-
-If you are connected to a corporate VPN, test this:
-
-Test-NetConnection 209.152.253.98 -Port 443
-
-If this fails but the browser works, the browser may be using a proxy/PAC route while Bruno is attempting a direct connection.
-
-This is a strong possibility given the exact error:
-
-ETIMEDOUT 209.152.253.98:443
-5. Check DNS
+connect ETIMEDOUT 209.152.253.98:443
+4. One very useful test
 
 Run:
 
-nslookup mlogin.<your-env>.etrade.com
+curl.exe -vk --proxy-insecure https://mlogin.sit.etrade.com/login/auth/v1_4
 
-and compare the returned IP with:
+However, this only helps if curl is actually configured to use the required proxy. First let's identify the proxy.
 
-209.152.253.98
+Also run:
 
-If DNS returns multiple IPs, the browser and Bruno may be using different address families/routes.
-
-Also test:
-
-Resolve-DnsName mlogin.<your-env>.etrade.com
-6. Important: check Bruno environment variable
-
-Your Bruno URL is:
-
-https://mlogin.{{env}}.etrade.com/login/auth/v1_4
-
-Make sure {{env}} resolves to exactly the environment you intend.
-
-For example:
-
-mlogin.sit.etrade.com
-
-or whatever your SIT environment is.
-
-Don't rely only on what appears visually in the request. Verify the actual resolved request/URL in Bruno.
-
-Most useful test
-
-Run these two commands and send me the output:
-
-nslookup mlogin.<your-env>.etrade.com
-
-and
-
-Test-NetConnection mlogin.<your-env>.etrade.com -Port 443
+netsh winhttp show proxy
