@@ -1,70 +1,21 @@
-1. Check Windows proxy configuration
-
-Run this in PowerShell:
-
-netsh winhttp show proxy
-
-Then run:
-
-Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings" |
-Select-Object ProxyEnable,ProxyServer,AutoConfigURL
-
-Send me the output.
-
-2. Also check Chrome's proxy
-
-In Chrome open:
-
-chrome://settings/system
-
-Click Open your computer's proxy settings.
-
-Look for:
-
-Use a proxy server
-Automatically detect settings
-Use setup script
-Any PAC URL
-
-If you have something such as:
-
-Proxy server: proxy.company.com:8080
-
-that would explain the behavior.
-
-3. Why this matters for Bruno
-
-Currently the network path looks like:
-
-Chrome
-   ↓
-Corporate Proxy / VPN
-   ↓
-mlogin.sit.etrade.com
-   ↓
-209.152.253.98:443
-
-while Bruno appears to be doing:
-
-Bruno
-   ↓
-Direct connection
-   ↓
-209.152.253.98:443
-   X
-   TIMEOUT
-
-That's why Bruno reports:
-
-connect ETIMEDOUT 209.152.253.98:443
-4. One very useful test
-
 Run:
 
-curl.exe -vk --proxy-insecure https://mlogin.sit.etrade.com/login/auth/v1_4
+curl.exe -v -x http://127.0.0.1:8089 https://mlogin.sit.etrade.com/login/auth/v1_4
 
-However, this only helps if curl is actually configured to use the required proxy. First let's identify the proxy.
+If that works, we have confirmed the solution: Bruno needs to use 127.0.0.1:8089 as its HTTP/HTTPS proxy.
 
-Also run:
+If it fails, test the WinHTTP proxy:
 
-netsh winhttp show proxy
+curl.exe -v -x http://webproxy-winhttp.ms.com:8080 https://mlogin.sit.etrade.com/login/auth/v1_4
+One important point
+
+Don't use:
+
+127.0.0.1:8089
+
+in Bruno blindly yet. We should first see which proxy successfully reaches the SIT endpoint.
+
+Run these two commands and send me the results:
+
+curl.exe -v -x http://127.0.0.1:8089 https://mlogin.sit.etrade.com/login/auth/v1_4
+curl.exe -v -x http://webproxy-winhttp.ms.com:8080 https://mlogin.sit.etrade.com/login/auth/v1_4
