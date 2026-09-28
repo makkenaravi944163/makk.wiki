@@ -1,21 +1,5 @@
-Run:
+Tested security misconfigurations in the application.
 
-curl.exe -v -x http://127.0.0.1:8089 https://mlogin.sit.etrade.com/login/auth/v1_4
+Checked for directory listing vulnerabilities.
 
-If that works, we have confirmed the solution: Bruno needs to use 127.0.0.1:8089 as its HTTP/HTTPS proxy.
-
-If it fails, test the WinHTTP proxy:
-
-curl.exe -v -x http://webproxy-winhttp.ms.com:8080 https://mlogin.sit.etrade.com/login/auth/v1_4
-One important point
-
-Don't use:
-
-127.0.0.1:8089
-
-in Bruno blindly yet. We should first see which proxy successfully reaches the SIT endpoint.
-
-Run these two commands and send me the results:
-
-curl.exe -v -x http://127.0.0.1:8089 https://mlogin.sit.etrade.com/login/auth/v1_4
-curl.exe -v -x http://webproxy-winhttp.ms.com:8080 https://mlogin.sit.etrade.com/login/auth/v1_4
+Completed security testing of th
