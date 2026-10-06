@@ -1,5 +1,1 @@
-Tested security misconfigurations in the application.
-
-Checked for directory listing vulnerabilities.
-
-Completed security testing of th
+postman://auth/callback?code=7f91105e3222df1d7f6369317fc44436c0fe0e7c4abfda2748599031684d368c
