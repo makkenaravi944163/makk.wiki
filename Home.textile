@@ -1,1 +1,17 @@
-postman://auth/callback?code=7f91105e3222df1d7f6369317fc44436c0fe0e7c4abfda2748599031684d368c
+Performed manual source code review of the trading application using Notepad++.
+
+Reviewed the code for potential security-sensitive information and hardcoded values.
+
+Checked for hardcoded credentials, API keys, passwords, tokens, secrets, and encryption keys.
+
+Reviewed application configuration and connection-related parameters for sensitive information exposure.
+
+Checked for hardcoded account IDs, user IDs, client/customer identifiers, and other sensitive business information.
+
+Reviewed database-related code for potentially exposed connection strings, queries, and credentials.
+
+Checked for insecure handling or exposure of authentication/session-related information.
+
+Reviewed input-handling areas for potential injection vulnerabilities, including SQL Injection and command injection indicators.
+
+Identified and reviewed instances where sensitive-looking values were present in the source code to determine whether they represent actual security issues or legitimate application configuration/data.
