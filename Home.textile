@@ -1,1 +1,7 @@
-https://app.powerbi.com/groups/ff346749-96d4-47e1-b25f-3f83f5894d52/reports/7e9105c2-773c-454b-a4a7-897ce43b9d74/9a1c5fb957a0a536057?experience=power-bi
+Reviewed Power BI workspace structure and report access permissions.
+
+Tested workspace-level access control by modifying the workspace/folder object ID in the URL.
+
+Identified potential Broken Access Control, as reports belonging to other workspaces were accessible.
+
+Initiated validation of authorization restrictions across workspaces.
