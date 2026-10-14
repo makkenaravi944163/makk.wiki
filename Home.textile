@@ -1,17 +1,1 @@
-Performed manual source code review of the trading application using Notepad++.
-
-Reviewed the code for potential security-sensitive information and hardcoded values.
-
-Checked for hardcoded credentials, API keys, passwords, tokens, secrets, and encryption keys.
-
-Reviewed application configuration and connection-related parameters for sensitive information exposure.
-
-Checked for hardcoded account IDs, user IDs, client/customer identifiers, and other sensitive business information.
-
-Reviewed database-related code for potentially exposed connection strings, queries, and credentials.
-
-Checked for insecure handling or exposure of authentication/session-related information.
-
-Reviewed input-handling areas for potential injection vulnerabilities, including SQL Injection and command injection indicators.
-
-Identified and reviewed instances where sensitive-looking values were present in the source code to determine whether they represent actual security issues or legitimate application configuration/data.
+https://app.powerbi.com/groups/ff346749-96d4-47e1-b25f-3f83f5894d52/reports/7e9105c2-773c-454b-a4a7-897ce43b9d74/9a1c5fb957a0a536057?experience=power-bi
