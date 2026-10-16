@@ -1,7 +1,6 @@
-Reviewed Power BI workspace structure and report access permissions.
-
-Tested workspace-level access control by modifying the workspace/folder object ID in the URL.
-
-Identified potential Broken Access Control, as reports belonging to other workspaces were accessible.
-
-Initiated validation of authorization restrictions across workspaces.
+1. Implement server-side rate limiting and request throttling to restrict excessive account group creation requests per user.
+2. Enforce strict server-side input validation using an allowlist of permitted characters and reject invalid group names.
+3. Validate account IDs on the server, remove duplicate entries, and ensure each account group contains only unique, authorized account IDs.
+4. Implement server-side duplicate detection and idempotency controls to prevent multiple alerts with identical configurations from being created.
+5. Configure appropriate HTTP security headers, including Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, and frame-protection directives, based on application requirements.
+6. Restrict CORS to explicitly approved origins, validate origin values against a strict allowlist, and prevent credentialed access from untrusted subdomains.
