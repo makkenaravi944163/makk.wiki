@@ -1,3 +1,7 @@
-We observed that a user assigned the View Access role can see the Edit option in the report and is able to make changes to the dashboard.
+Hi Fei,
 
-Could you please confirm whether this is the expected behavior or an issue with the current user entitlements?
+This is to confirm that the high-risk issue related to Research Authoring was retested on **16 October 2026** and has been verified as fixed.
+
+Please proceed with the closure process for this high-risk item.
+
+High-Risk Issue Retest Confirmation
