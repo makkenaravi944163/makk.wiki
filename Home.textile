@@ -1,1 +1,15 @@
 could you please clarify whether the underlying APIs used by the Mobile application are the same as those used by the Web application, or whether Mobile uses separate APIs/API gateways?
+
+
+Also, could you please provide the following details and testing prerequisites?
+
+Web Application: Web URL along with 2 sets of test credentials, with all authenticators enabled (Password, Passkey, TOTP, Push, SMS, and Voice).
+
+Android Application: Unpinned QA APK for mobile security testing.
+
+iOS Application: QA IPA / TestFlight build for mobile security testing.
+
+External Access: Could you please confirm how we can obtain the APK and IPA files externally? We would like to perform the mobile application testing from outside the Morgan Stanley network, so please let us know the download/access process and any restrictions.
+
+
+What details or information do you need from our testing team to create the test accounts and provision the required access? 
