@@ -1,1 +1,1 @@
-the assessment is limited to authentication-related functionalities and flows only. All other application functionalities, business logic, features, and modules beyond the authentication scope are considered out of scope.
+The tester will require access to the web application and all authentication-related modules and workflows, including login, MFA, passkey, OTP, push authentication, device binding, authenticator management, password/PIN management, session handling, step-up authentication, and account recovery, wherever applicable and enabled in the UAT environment.
