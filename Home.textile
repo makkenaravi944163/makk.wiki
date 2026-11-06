@@ -1,1 +1,1 @@
-What details or information do you need from our end to create the test accounts and provision the required access? Please let us know so we can provide the necessary details.
+the assessment is limited to authentication-related functionalities and flows only. All other application functionalities, business logic, features, and modules beyond the authentication scope are considered out of scope.
