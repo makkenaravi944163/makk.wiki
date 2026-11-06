@@ -1,1 +1,9 @@
-The tester will require access to the web application and all authentication-related modules and workflows, including login, MFA, passkey, OTP, push authentication, device binding, authenticator management, password/PIN management, session handling, step-up authentication, and account recovery, wherever applicable and enabled in the UAT environment.
+
+Rubeshwaran Chokkalingam
+rubeshwaran.chokkalingam@nusummit.com
+7092890093
+
+
+Neethu Anto Kurumbalayi
+neethu.kurumbalayi@nusummit.com
+9082518196
