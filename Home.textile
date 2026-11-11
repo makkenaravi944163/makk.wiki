@@ -1,1 +1,1 @@
-postman://auth/callback?code=5db0c1c4469ee00358a65a3c94ca4716910ec01f02baf423e9dc2d2a16288ab2
+https://auth.matrix-uat.ms.com/login?src_interaction=pKjUJGvABNbakEbR7Y6yl&client_id=zd2E8QEkfcuc-hXTErHVa
