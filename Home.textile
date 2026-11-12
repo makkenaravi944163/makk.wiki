@@ -1,1 +1,6 @@
-https://auth.matrix-uat.ms.com/login?src_interaction=pKjUJGvABNbakEbR7Y6yl&client_id=zd2E8QEkfcuc-hXTErHVa
+Missing Assertion ID	Remove assertion_id and observe server-side validation
+Assertion ID Reuse	Test whether an already-consumed assertion can be reused.
+Change username to another authorized test account.
+QR should expire within the configured time
+QR Code Replay Attack
+Rate Limiting
