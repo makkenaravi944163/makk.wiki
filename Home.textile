@@ -1,6 +1,7 @@
-Missing Assertion ID	Remove assertion_id and observe server-side validation
-Assertion ID Reuse	Test whether an already-consumed assertion can be reused.
-Change username to another authorized test account.
-QR should expire within the configured time
-QR Code Replay Attack
-Rate Limiting
+Hi Team,
+
+We are facing the following issues during authentication testing:
+
+Push Notification: Push notification authentication is not working. After clicking on the notification on the mobile device, nothing happens, and the authentication process is not completed.
+
+QR Code Authentication: After scanning the QR code using the MSBAL mobile browser, the browser redirects to an error page instead of completing the authentication flow.
