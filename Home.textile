@@ -1,3 +1,2 @@
-MFA OTP Resend Rate-Limit Bypass Through Method Switching
-Client-Side OTP Resend Countdown Timer Manipulation
-Client-Side Request Encryption Using AES-CBC
+MFA OTP Resend Rate-Limit Bypass Through Authentication Method Switching
+Client-Side Request Encryption Using AES-CBC Without Authenticated Encryption
