@@ -1,2 +1,6 @@
-MFA OTP Resend Rate-Limit Bypass Through Authentication Method Switching
-Client-Side Request Encryption Using AES-CBC Without Authenticated Encryption
+Passkey  Challenge validation
+Passkey Challenge replay
+Passkey Origin validation
+Passkey Signature validation
+"Passkey User binding"
+Passkey Session binding
