@@ -1,6 +1,8 @@
-Passkey  Challenge validation
-Passkey Challenge replay
-Passkey Origin validation
-Passkey Signature validation
-"Passkey User binding"
-Passkey Session binding
+Rate-Limiting Bypass via HTTP Header Injection
+Self-Service Unlock Journey & Step-Up Verification
+Mobile Root Detection (Magisk, Zygisk, Dopamine)
+Remote Control / Screen Mirroring Detection
+Redirect URI Validation
+Authorization Code Single-Use Enforcement & Expiry (< 60s)
+JWT Signature Verification (`alg: "none"` & Weak Key Forgery)
+JWT Claim Tampering (`sub`, `roles`, `exp`, `acr`, `amr`)
