@@ -1,8 +1,1 @@
-Rate-Limiting Bypass via HTTP Header Injection
-Self-Service Unlock Journey & Step-Up Verification
-Mobile Root Detection (Magisk, Zygisk, Dopamine)
-Remote Control / Screen Mirroring Detection
-Redirect URI Validation
-Authorization Code Single-Use Enforcement & Expiry (< 60s)
-JWT Signature Verification (`alg: "none"` & Weak Key Forgery)
-JWT Claim Tampering (`sub`, `roles`, `exp`, `acr`, `amr`)
+https://auth.matrix-uat.ms.com/cis/oidc/auth?client_id=zd2E8QEkfcuc-hXTErHVa&redirect_uri=https://ny.matrix-uat.ms.com/pwm-digital/pwm-mobile/webauth/app/&response_type=code&prompt=login&scope=openid&claims=%7B%22ts_test_journey%22%3A%22SSO-Base-Journey%22%2C%22id_token%22%3A%7B%7D%7D
