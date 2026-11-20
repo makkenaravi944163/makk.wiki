@@ -1,1 +1,4 @@
-Insecure In-Memory Cryptographic Key Protection (Extractable AES Key)
+MFA Method Downgrade Through Authentication Parameter Manipulation
+Username Enumeration Through Error Messages and Response Timing
+Session Timeout and Idle Session Expiration
+Sensitive Authentication Data in Browser Cache
