@@ -1,1 +1,8 @@
-Could you please share the Zoom recording details for the ABC application, if it was recorded?
+Hi Team,
+
+Please share the updated builds once the issue is resolved. We need two separate builds for both iOS and Android:
+
+Unpinned Build – With the security pinning disabled.
+
+Full Security Build – With all security features implemented and enabled.
+
