@@ -1,6 +1,1 @@
-Push Approval Token Replay
-ross-Account / Cross-Device Push Approval Spoofing
-Bypassing Biometric / PIN Prompt on Push Approval
-Repeated Push Denials Triggering Account Protection
-Lock-Screen Notification "One-Tap Approve" Without Auth
-Push Notification Expiration Lifecycle
+RASP Anti-Hooking: Frida / Dynamic Instrumentation Detection
