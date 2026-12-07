@@ -1,1 +1,1 @@
-RASP Anti-Hooking: Frida / Dynamic Instrumentation Detection
+Certain mobile API-layer test cases (such as encrypted payload parameter tampering, response manipulation, automated brute-force/spraying, and assertion validation) could not be executed on the mobile client because the ephemeral AES-256-CBC session keys used to encrypt Transmit IDO requests and responses (/ido/api/v2/auth/assert) could not be extracted at the interception proxy layer.
