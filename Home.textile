@@ -1,8 +1,6 @@
-Hi Team,
-
-Please share the updated builds once the issue is resolved. We need two separate builds for both iOS and Android:
-
-Unpinned Build – With the security pinning disabled.
-
-Full Security Build – With all security features implemented and enabled.
-
+Push Approval Token Replay
+ross-Account / Cross-Device Push Approval Spoofing
+Bypassing Biometric / PIN Prompt on Push Approval
+Repeated Push Denials Triggering Account Protection
+Lock-Screen Notification "One-Tap Approve" Without Auth
+Push Notification Expiration Lifecycle
